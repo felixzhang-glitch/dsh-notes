@@ -1,0 +1,62 @@
+{
+  "name": "dsh-notes",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Notion 风格的临时 Markdown 笔记：自定义目录、源码/富文本/预览三视图、懒加载富文本编辑、自动保存与备份，数据保存在本机。",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "client.editor.js"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@tiptap/core": "3.35.1",
+    "@tiptap/extension-blockquote": "3.35.1",
+    "@tiptap/extension-code-block": "3.35.1",
+    "@tiptap/extension-heading": "3.35.1",
+    "@tiptap/extension-image": "3.35.1",
+    "@tiptap/extension-paragraph": "3.35.1",
+    "@tiptap/extension-placeholder": "3.35.1",
+    "@tiptap/extension-table": "3.35.1",
+    "@tiptap/extension-task-item": "3.35.1",
+    "@tiptap/extension-task-list": "3.35.1",
+    "@tiptap/markdown": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
+    "esbuild": "0.25.12",
+    "jsdom": "26.1.0",
+    "marked": "17.0.1"
+  },
+  "scripts": {
+    "build": "node scripts/build-editor.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:editor": "node --test test/editor/*.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check client.editor.js"
+  }
+}
