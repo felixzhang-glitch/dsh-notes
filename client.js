@@ -3579,11 +3579,9 @@ window.__ModuleLoader__.load({
       }, [project.id])
 
       function toggleDir(rel) {
-        setExpanded(prev => {
-          const next = { ...prev, [rel]: !prev[rel] }
-          if (next[rel] && !dirs[rel]) void loadDir(rel)
-          return next
-        })
+        const willOpen = !expanded[rel]
+        setExpanded(prev => ({ ...prev, [rel]: !prev[rel] }))
+        if (willOpen && !dirs[rel]) void loadDir(rel)
       }
 
       async function flush() {
@@ -3783,7 +3781,10 @@ window.__ModuleLoader__.load({
         setCreating({ dir, kind, draft: '' })
         setMenu(null)
         setQuery('')
-        if (dir) setExpanded(prev => ({ ...prev, [dir]: true }))
+        if (dir) {
+          setExpanded(prev => ({ ...prev, [dir]: true }))
+          if (!dirs[dir]) void loadDir(dir)
+        }
       }
 
       async function commitCreate() {
@@ -3822,6 +3823,18 @@ window.__ModuleLoader__.load({
           if (latest && latest.rel === current.rel) {
             setActive(prev => prev ? { ...prev, rel: payload.to } : prev)
             onActiveFile(joinProjectPath(project.path, payload.to))
+          } else if (latest && latest.rel.startsWith(current.rel + '/')) {
+            const remapped = payload.to + latest.rel.slice(current.rel.length)
+            setActive(prev => prev ? { ...prev, rel: remapped } : prev)
+            onActiveFile(joinProjectPath(project.path, remapped))
+          }
+          if (current.kind === 'dir') {
+            setDirs(prev => {
+              const next = { ...prev }
+              delete next[current.rel]
+              return next
+            })
+            if (expanded[current.rel]) void loadDir(payload.to)
           }
           setExpanded(prev => {
             if (!prev[current.rel]) return prev
@@ -4643,7 +4656,7 @@ window.__ModuleLoader__.load({
 .nx-shell{display:flex;flex:1 1 auto;min-width:0;min-height:0;padding-top:calc(8px + var(--dsh-frame-top-clearance,0px))}
 .nx-side{width:262px;flex:none;min-height:0;display:flex;flex-direction:column;background:var(--dsw-alias-bg-layer-1);border-right:.5px solid var(--dsw-alias-border-l1)}
 .nx-side-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px 8px}
-.nx-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.nx-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .nx-brand-mark{width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:.5px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary)}
 .nx-brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .nx-brand-text strong{font-size:13px;font-weight:600;color:var(--dsw-alias-label-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
