@@ -1,16 +1,25 @@
 /**
  * dsh-notes — Host half.
  *
- * Four authenticated exact fetch routes on the shared /api channel:
- *   GET  /api/dsh-notes/state   folder + note metadata
- *   GET  /api/dsh-notes/note    one note with Markdown content
- *   GET  /api/dsh-notes/search  title/content search
- *   POST /api/dsh-notes/action  every mutation
+ * Authenticated exact fetch routes on the shared /api channel:
+ *   GET  /api/dsh-notes/state          folder + note metadata + projects
+ *   GET  /api/dsh-notes/note           one note with Markdown content
+ *   GET  /api/dsh-notes/search         title/content search
+ *   GET  /api/dsh-notes/fs/tree        one project directory level
+ *   GET  /api/dsh-notes/fs/file        one project file with content
+ *   GET  /api/dsh-notes/fs/search      project text search
+ *   GET  /api/dsh-notes/session/events dock transcript + phase
+ *   POST /api/dsh-notes/action         every mutation
  *
  * Notes live under ~/.dsh/dsh-notes as one Markdown file per note plus a JSON
- * index; see lib/store.js. No other tool, network call, or automation is added.
+ * index (lib/store.js). Projects are user-named local directories registered
+ * in projects.json with scoped file access (lib/projects.js). The session dock
+ * binds one real DSH session per project (lib/session-dock.js). No other tool,
+ * network call, or automation is added.
  */
 import { createStore, StoreError } from './lib/store.js'
+import { createProjectStore, ProjectError } from './lib/projects.js'
+import { createSessionDock, DockError } from './lib/session-dock.js'
 
 const API_BASE = '/api/dsh-notes'
 
@@ -27,7 +36,8 @@ function json(value, status = 200) {
 }
 
 function failure(error) {
-  const status = error instanceof StoreError ? error.status : 500
+  const known = error instanceof StoreError || error instanceof ProjectError || error instanceof DockError
+  const status = known ? error.status : 500
   const message = status === 500 ? '笔记服务出错，请稍后重试' : error.message
   return json({ ok: false, error: message }, status)
 }
@@ -46,21 +56,45 @@ function originAllowed(request) {
 }
 
 const ACTIONS = {
-  createNote: (store, input) => store.createNote(input),
-  createFolder: (store, input) => store.createFolder(input),
-  saveNote: (store, input) => store.saveNote(input),
-  rename: (store, input) => store.rename(input),
-  deleteNote: (store, input) => store.deleteNote(input),
-  deleteFolder: (store, input) => store.deleteFolder(input),
-  duplicateNote: (store, input) => store.duplicateNote(input),
-  moveNote: (store, input) => store.moveNote(input),
-  reorderNotes: (store, input) => store.reorderNotes(input),
-  reorderFolders: (store, input) => store.reorderFolders(input),
+  createNote: (s, input) => s.store.createNote(input),
+  createFolder: (s, input) => s.store.createFolder(input),
+  saveNote: (s, input) => s.store.saveNote(input),
+  rename: (s, input) => s.store.rename(input),
+  deleteNote: (s, input) => s.store.deleteNote(input),
+  deleteFolder: (s, input) => s.store.deleteFolder(input),
+  duplicateNote: (s, input) => s.store.duplicateNote(input),
+  moveNote: (s, input) => s.store.moveNote(input),
+  reorderNotes: (s, input) => s.store.reorderNotes(input),
+  reorderFolders: (s, input) => s.store.reorderFolders(input),
+  addProject: (s, input) => s.projects.addProject(input),
+  renameProject: (s, input) => s.projects.renameProject(input),
+  removeProject: (s, input) => s.projects.removeProject(input),
+  reorderProjects: (s, input) => s.projects.reorderProjects(input),
+  fsSave: (s, input) => s.projects.saveFile(input),
+  fsCreateFile: (s, input) => s.projects.createFile(input),
+  fsCreateFolder: (s, input) => s.projects.createFolder(input),
+  fsRename: (s, input) => s.projects.rename(input),
+  fsDelete: (s, input) => s.projects.delete(input),
+  sessionOpen: async (s, input) => s.dock.open(await s.resolveProject(input.project)),
+  sessionPrompt: async (s, input) => s.dock.prompt(await s.resolveProject(input.project), input.text),
+  sessionCancel: async (s, input) => s.dock.cancel(await s.resolveProject(input.project)),
+  sessionNew: async (s, input) => s.dock.newSession(await s.resolveProject(input.project)),
 }
 
 export function apply(ctx) {
   const store = createStore()
-  const ready = store.init().catch(error => {
+  const projects = createProjectStore()
+  const dock = createSessionDock(ctx, projects)
+  const services = {
+    store,
+    projects,
+    dock,
+    async resolveProject(id) {
+      if (id === 'notes') return { id: 'notes', name: '笔记', path: store.root }
+      return projects.get(id)
+    },
+  }
+  const ready = Promise.all([store.init(), projects.init()]).catch(error => {
     ctx.logger?.error?.(`dsh-notes: failed to initialize ${store.root}: ${error?.message ?? error}`)
     throw error
   })
@@ -77,7 +111,8 @@ export function apply(ctx) {
       fetch: async () => {
         try {
           await ready
-          return json({ ok: true, ...(await store.state()) })
+          const [state, projectState] = await Promise.all([store.state(), projects.state()])
+          return json({ ok: true, ...state, projects: projectState.projects })
         } catch (error) {
           return failure(error)
         }
@@ -117,6 +152,71 @@ export function apply(ctx) {
     }))
 
     routes.push(ctx.connection.fetch.register({
+      path: `${API_BASE}/fs/tree`,
+      methods: ['GET'],
+      requestBody: 'buffered',
+      fetch: async request => {
+        try {
+          await ready
+          const params = new URL(request.url).searchParams
+          const result = await projects.tree({ project: params.get('project') ?? '', dir: params.get('dir') ?? '' })
+          return json({ ok: true, ...result })
+        } catch (error) {
+          return failure(error)
+        }
+      },
+    }))
+
+    routes.push(ctx.connection.fetch.register({
+      path: `${API_BASE}/fs/file`,
+      methods: ['GET'],
+      requestBody: 'buffered',
+      fetch: async request => {
+        try {
+          await ready
+          const params = new URL(request.url).searchParams
+          const result = await projects.readFile({ project: params.get('project') ?? '', path: params.get('path') ?? '' })
+          return json({ ok: true, ...result })
+        } catch (error) {
+          return failure(error)
+        }
+      },
+    }))
+
+    routes.push(ctx.connection.fetch.register({
+      path: `${API_BASE}/fs/search`,
+      methods: ['GET'],
+      requestBody: 'buffered',
+      fetch: async request => {
+        try {
+          await ready
+          const params = new URL(request.url).searchParams
+          const { results } = await projects.search({ project: params.get('project') ?? '', q: params.get('q') ?? '' })
+          return json({ ok: true, results })
+        } catch (error) {
+          return failure(error)
+        }
+      },
+    }))
+
+    routes.push(ctx.connection.fetch.register({
+      path: `${API_BASE}/session/events`,
+      methods: ['GET'],
+      requestBody: 'buffered',
+      fetch: async request => {
+        try {
+          await ready
+          const params = new URL(request.url).searchParams
+          const project = await services.resolveProject(params.get('project') ?? '')
+          const result = await dock.events(project)
+          return json({ ok: true, ...result })
+        } catch (error) {
+          return failure(error)
+        }
+      },
+    }))
+
+    routes.push(ctx.connection.fetch.register({
       path: `${API_BASE}/action`,
       methods: ['POST'],
       requestBody: 'buffered',
@@ -137,10 +237,11 @@ export function apply(ctx) {
             ? ACTIONS[body.action]
             : null
           if (!handler) return json({ ok: false, error: '未知操作' }, 400)
-          const result = await handler(store, body)
+          const result = await handler(services, body)
           return json({ ok: true, ...result })
         } catch (error) {
-          if (!(error instanceof StoreError)) {
+          const known = error instanceof StoreError || error instanceof ProjectError || error instanceof DockError
+          if (!known) {
             ctx.logger?.error?.(`dsh-notes: ${String(error?.stack ?? error)}`)
           }
           return failure(error)

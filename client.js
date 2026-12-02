@@ -25,6 +25,8 @@ window.__ModuleLoader__.load({
       collapsed: 'dsh-notes:collapsed',
       nav: 'dsh-notes:nav',
       outline: 'dsh-notes:outline',
+      project: 'dsh-notes:project',
+      dock: 'dsh-notes:dock',
     }
 
     // ===== dictionaries =====
@@ -143,6 +145,84 @@ window.__ModuleLoader__.load({
       'error.search': '搜索失败：{error}',
       'error.unknown': '未知错误',
       'markdown.raw': 'Markdown',
+      'project.switcher': '切换项目',
+      'project.add': '添加项目',
+      'project.manage': '管理项目',
+      'project.addTitle': '添加项目',
+      'project.editTitle': '重命名项目',
+      'project.name': '名称',
+      'project.namePlaceholder': '默认取目录名',
+      'project.path': '目录路径',
+      'project.pathPlaceholder': '绝对路径，如 /Users/you/skills',
+      'project.browse': '浏览…',
+      'project.browseTitle': '选择目录',
+      'project.browseUnavailable': '目录浏览服务不可用',
+      'project.home': '主目录',
+      'project.showHidden': '显示隐藏目录',
+      'project.truncated': '目录过多，仅显示部分',
+      'project.editPath': '编辑路径',
+      'project.go': '跳转',
+      'project.select': '选择此目录',
+      'project.added': '项目已添加',
+      'project.removed': '项目已移除，本地文件保留',
+      'project.empty': '还没有项目',
+      'project.emptyHint': '添加一个本地目录，例如你的 skills 仓库',
+      'project.deleteTitle': '移除这个项目？',
+      'project.deleteBody': '只移除列表记录，「{name}」的本地文件不会被删除',
+      'project.moveUp': '上移',
+      'project.moveDown': '下移',
+      'project.manageTitle': '管理项目',
+      'project.done': '完成',
+      'file.tree': '文件',
+      'file.searchPlaceholder': '搜索文件内容',
+      'file.empty': '空目录',
+      'file.newFile': '新建文件',
+      'file.newFolder': '新建目录',
+      'file.copyPath': '复制路径',
+      'file.copied': '已复制',
+      'file.refresh': '刷新',
+      'file.deleteFileTitle': '删除这个文件？',
+      'file.deleteFileBody': '「{name}」将从磁盘永久删除，无法恢复',
+      'file.deleteDirTitle': '删除这个目录？',
+      'file.deleteDirBody': '仅允许删除空目录「{name}」',
+      'file.emptyTitle': '选择文件开始编辑',
+      'file.emptyBody': '左侧是「{name}」的文件树，代码高亮、自动保存',
+      'file.external': '文件已被外部修改',
+      'file.externalBody': '重新加载磁盘内容，或用当前内容覆盖保存',
+      'file.reload': '重新加载',
+      'file.overwrite': '覆盖保存',
+      'file.preview': '预览',
+      'file.edit': '编辑',
+      'file.loading': '加载文件中…',
+      'file.namePlaceholder': '文件名',
+      'file.folderPlaceholder': '目录名',
+      'file.searchEmpty': '没有匹配的文件',
+      'file.root': '根目录',
+      'file.loadFailed': '文件加载失败',
+      'dock.open': '会话',
+      'dock.close': '收起会话',
+      'dock.new': '新会话',
+      'dock.cancel': '停止',
+      'dock.openNative': '在会话中打开',
+      'dock.placeholder': '让 DSH 助手读改项目文件…',
+      'dock.send': '发送',
+      'dock.thinking': '正在处理…',
+      'dock.approval': '等待确认',
+      'dock.approvalBody': '会话正在等待审批（{tool}），请到原生会话处理',
+      'dock.handle': '去处理',
+      'dock.quote': '引用当前文件',
+      'dock.unquote': '取消引用',
+      'dock.empty': '这是绑定到项目的 DSH 会话，使用当前默认模型与完整工具',
+      'dock.emptyHint': '可以直接让它读改项目里的文件',
+      'dock.unavailable': '会话服务不可用',
+      'dock.gone': '会话已失效，请新建',
+      'dock.idle': '空闲',
+      'dock.running': '运行中',
+      'dock.newDone': '已新建会话',
+      'dock.nativeUnavailable': '无法打开原生会话视图',
+      'dock.sendFailed': '发送失败：{error}',
+      'code.loading': '加载代码编辑器…',
+      'code.loadFailed': '代码编辑器加载失败，已回退纯文本编辑',
     }
 
     const en = {
@@ -260,6 +340,84 @@ window.__ModuleLoader__.load({
       'error.search': 'Search failed: {error}',
       'error.unknown': 'Unknown error',
       'markdown.raw': 'Markdown',
+      'project.switcher': 'Switch project',
+      'project.add': 'Add project',
+      'project.manage': 'Manage projects',
+      'project.addTitle': 'Add project',
+      'project.editTitle': 'Rename project',
+      'project.name': 'Name',
+      'project.namePlaceholder': 'Defaults to the folder name',
+      'project.path': 'Folder path',
+      'project.pathPlaceholder': 'Absolute path, e.g. /Users/you/skills',
+      'project.browse': 'Browse…',
+      'project.browseTitle': 'Select folder',
+      'project.browseUnavailable': 'Directory browsing is unavailable',
+      'project.home': 'Home',
+      'project.showHidden': 'Show hidden folders',
+      'project.truncated': 'Too many folders; showing a subset',
+      'project.editPath': 'Edit path',
+      'project.go': 'Go',
+      'project.select': 'Select this folder',
+      'project.added': 'Project added',
+      'project.removed': 'Project removed; local files kept',
+      'project.empty': 'No projects yet',
+      'project.emptyHint': 'Add a local folder, e.g. your skills repo',
+      'project.deleteTitle': 'Remove this project?',
+      'project.deleteBody': 'Only the list entry is removed; files in “{name}” stay on disk',
+      'project.moveUp': 'Move up',
+      'project.moveDown': 'Move down',
+      'project.manageTitle': 'Manage projects',
+      'project.done': 'Done',
+      'file.tree': 'Files',
+      'file.searchPlaceholder': 'Search file contents',
+      'file.empty': 'Empty folder',
+      'file.newFile': 'New file',
+      'file.newFolder': 'New folder',
+      'file.copyPath': 'Copy path',
+      'file.copied': 'Copied',
+      'file.refresh': 'Refresh',
+      'file.deleteFileTitle': 'Delete this file?',
+      'file.deleteFileBody': '“{name}” will be permanently deleted from disk',
+      'file.deleteDirTitle': 'Delete this folder?',
+      'file.deleteDirBody': 'Only empty folders can be deleted: “{name}”',
+      'file.emptyTitle': 'Pick a file to edit',
+      'file.emptyBody': 'The tree on the left is “{name}”; highlighting and autosave included',
+      'file.external': 'File changed on disk',
+      'file.externalBody': 'Reload from disk, or overwrite with your version',
+      'file.reload': 'Reload',
+      'file.overwrite': 'Overwrite',
+      'file.preview': 'Preview',
+      'file.edit': 'Edit',
+      'file.loading': 'Loading file…',
+      'file.namePlaceholder': 'File name',
+      'file.folderPlaceholder': 'Folder name',
+      'file.searchEmpty': 'No matching files',
+      'file.root': 'Root',
+      'file.loadFailed': 'Could not load the file',
+      'dock.open': 'Session',
+      'dock.close': 'Collapse session',
+      'dock.new': 'New session',
+      'dock.cancel': 'Stop',
+      'dock.openNative': 'Open in session view',
+      'dock.placeholder': 'Ask the DSH agent to work on this project…',
+      'dock.send': 'Send',
+      'dock.thinking': 'Working…',
+      'dock.approval': 'Waiting for approval',
+      'dock.approvalBody': 'The session is waiting for approval ({tool}); handle it in the native session view',
+      'dock.handle': 'Handle',
+      'dock.quote': 'Quote current file',
+      'dock.unquote': 'Unquote',
+      'dock.empty': 'A DSH session bound to this project, using the current default model and full tools',
+      'dock.emptyHint': 'Ask it to read or edit files in the project',
+      'dock.unavailable': 'Session service unavailable',
+      'dock.gone': 'Session no longer available; start a new one',
+      'dock.idle': 'Idle',
+      'dock.running': 'Running',
+      'dock.newDone': 'New session created',
+      'dock.nativeUnavailable': 'Cannot open the native session view',
+      'dock.sendFailed': 'Send failed: {error}',
+      'code.loading': 'Loading code editor…',
+      'code.loadFailed': 'Code editor failed to load; plain text fallback',
     }
 
     // ===== api =====
@@ -281,7 +439,9 @@ window.__ModuleLoader__.load({
         /* a non-JSON error page keeps the HTTP status */
       }
       if (!response.ok || !body || body.ok !== true) {
-        throw new Error((body && body.error) || `HTTP ${response.status}`)
+        const error = new Error((body && body.error) || 'HTTP ' + response.status)
+        error.status = response.status
+        throw error
       }
       return body
     }
@@ -290,6 +450,10 @@ window.__ModuleLoader__.load({
       state: () => apiRequest('/state'),
       read: id => apiRequest('/note', {}, { id }),
       search: q => apiRequest('/search', {}, { q }),
+      fsTree: (project, dir) => apiRequest('/fs/tree', {}, { project, ...(dir ? { dir } : {}) }),
+      fsFile: (project, path) => apiRequest('/fs/file', {}, { project, path }),
+      fsSearch: (project, q) => apiRequest('/fs/search', {}, { project, q }),
+      sessionEvents: project => apiRequest('/session/events', {}, { project }),
       action: (action, payload = {}) => apiRequest('/action', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -331,6 +495,42 @@ window.__ModuleLoader__.load({
       richChunkPromise = null
       richChunkModule = null
       richChunkError = null
+    }
+
+    // ===== code editor chunk =====
+    let codeChunkPromise = null
+    let codeChunkModule = null
+    let codeChunkError = null
+
+    function loadCodeChunk() {
+      if (codeChunkModule) return Promise.resolve(codeChunkModule)
+      if (codeChunkError) return Promise.reject(codeChunkError)
+      if (!codeChunkPromise) {
+        codeChunkPromise = Promise.resolve()
+          .then(() => {
+            if (typeof require.async !== 'function') throw new Error('require.async is unavailable')
+            return require.async('./client.code.js')
+          })
+          .then(module => {
+            if (!module || typeof module.createCodeEditor !== 'function') {
+              throw new Error('code editor chunk is missing its exports')
+            }
+            codeChunkModule = module
+            return module
+          })
+          .catch(error => {
+            codeChunkError = error
+            codeChunkPromise = null
+            throw error
+          })
+      }
+      return codeChunkPromise
+    }
+
+    function resetCodeChunk() {
+      codeChunkPromise = null
+      codeChunkModule = null
+      codeChunkError = null
     }
 
     // ===== small helpers =====
@@ -1035,7 +1235,7 @@ window.__ModuleLoader__.load({
       const {
         t, folders, notes, activeId, dataDir,
         query, onQueryChange, searching, results, onOpenResult,
-        actions, searchInputRef, onClose, isNarrow,
+        actions, searchInputRef, onClose, isNarrow, switcher,
       } = props
       const [collapsed, setCollapsed] = useState(() => readJsonStorage(LS.collapsed, {}))
       const [menu, setMenu] = useState(null)
@@ -1384,7 +1584,7 @@ window.__ModuleLoader__.load({
         h('div', { className: 'nx-side-head' },
           h('div', { className: 'nx-brand' },
             h('span', { className: 'nx-brand-mark' }, h(NotesIcon, { size: 17 })),
-            h('span', { className: 'nx-brand-text' },
+            switcher || h('span', { className: 'nx-brand-text' },
               h('strong', null, t('app.name')),
               h('small', null, t('app.local')))),
           h('button', {
@@ -1582,7 +1782,7 @@ window.__ModuleLoader__.load({
     }
 
     // ===== page =====
-    function NotesPage({ t }) {
+    function NotesPage({ t, switcher }) {
       const [data, setData] = useState(null)
       const [loading, setLoading] = useState(true)
       const [bootError, setBootError] = useState(null)
@@ -2921,6 +3121,7 @@ window.__ModuleLoader__.load({
             searchInputRef: searchRef,
             isNarrow: narrow,
             onClose: closeNav,
+            switcher,
           }),
           h('main', { className: 'nx-main' },
             renderTopbar(),
@@ -2947,6 +3148,1490 @@ window.__ModuleLoader__.load({
           },
           onConfirm: () => { void runDelete() },
           busy: confirmBusy,
+        }) : null,
+        toast ? h('div', { className: 'nx-toast', role: 'status' }, toast.text) : null)
+    }
+
+    // ===== projects: icons =====
+    function IconChat({ size = 15 }) {
+      return svg({ size }, h('path', { d: 'M4 5.5h16v10.5H9l-5 4z' }))
+    }
+
+    function IconCheck({ size = 13 }) {
+      return svg({ size }, h('path', { d: 'M4.5 12.5l5 5 10-11' }))
+    }
+
+    function IconRefresh({ size = 15 }) {
+      return svg({ size }, h('path', { d: 'M20 12a8 8 0 1 1-2.34-5.66' }), h('path', { d: 'M20 4v4h-4' }))
+    }
+
+    function IconStop({ size = 13 }) {
+      return svg({ size }, h('rect', { x: 6, y: 6, width: 12, height: 12, rx: 2 }))
+    }
+
+    function IconExternal({ size = 14 }) {
+      return svg({ size }, h('path', { d: 'M14 4h6v6' }), h('path', { d: 'M20 4l-9 9' }), h('path', { d: 'M19 14v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V8a1.5 1.5 0 0 1 1.5-1.5H11' }))
+    }
+
+    function IconUp({ size = 13 }) {
+      return svg({ size }, h('path', { d: 'M12 19V5M6 11l6-6 6 6' }))
+    }
+
+    function IconDown({ size = 13 }) {
+      return svg({ size }, h('path', { d: 'M12 5v14M6 13l6 6 6-6' }))
+    }
+
+    function IconFilePlus({ size = 15 }) {
+      return svg({ size }, h('path', { d: 'M6.5 3.5h7l4 4v13h-11z' }), h('path', { d: 'M13.5 3.5v4h4' }), h('path', { d: 'M12 11v6M9 14h6' }))
+    }
+
+    function baseName(p) {
+      const parts = String(p || '').split('/').filter(Boolean)
+      return parts.length ? parts[parts.length - 1] : String(p || '')
+    }
+
+    function joinProjectPath(root, rel) {
+      return String(root || '').replace(/\/+$/, '') + '/' + rel
+    }
+
+    function parentRel(rel) {
+      const index = String(rel).lastIndexOf('/')
+      return index < 0 ? '' : rel.slice(0, index)
+    }
+
+    // ===== projects: switcher =====
+    function ProjectSwitcher({ t, projects, activeId, onSwitch, onAdd, onManage }) {
+      const [menu, setMenu] = useState(null)
+      const activeProject = projects.find(item => item.id === activeId)
+      const activeName = activeId === 'notes' ? t('app.name') : ((activeProject && activeProject.name) || t('app.name'))
+      function open(event) {
+        const rect = event.currentTarget.getBoundingClientRect()
+        setMenu({ x: rect.left, y: rect.bottom + 4 })
+      }
+      const items = [
+        { key: 'notes', label: t('app.name'), icon: activeId === 'notes' ? h(IconCheck, { size: 13 }) : h(NotesIcon, { size: 13 }), onSelect: () => onSwitch('notes') },
+        ...projects.map(item => ({
+          key: item.id,
+          label: item.name,
+          icon: activeId === item.id ? h(IconCheck, { size: 13 }) : h(IconFolder, { size: 13 }),
+          onSelect: () => onSwitch(item.id),
+        })),
+        { separator: true },
+        { key: 'add', label: t('project.add'), icon: h(IconPlus, { size: 13 }), onSelect: onAdd },
+        { key: 'manage', label: t('project.manage'), icon: h(IconMore, { size: 13 }), onSelect: onManage },
+      ]
+      return h(Fragment, null,
+        h('button', {
+          type: 'button',
+          className: 'nx-switcher',
+          title: t('project.switcher'),
+          'aria-label': t('project.switcher'),
+          onClick: open,
+        },
+          h('span', { className: 'nx-switcher-name' }, activeName),
+          h('span', { className: 'nx-switcher-chevron' }, h(IconChevron, { size: 12 }))),
+        menu ? h(FloatMenu, { x: menu.x, y: menu.y, items, onClose: () => setMenu(null) }) : null)
+    }
+
+    // ===== projects: directory browser =====
+    function DirectoryBrowser({ t, ctx, startPath, onPick, onClose }) {
+      const [listing, setListing] = useState(null)
+      const [loading, setLoading] = useState(true)
+      const [error, setError] = useState(null)
+      const [showHidden, setShowHidden] = useState(false)
+      const [editingPath, setEditingPath] = useState(false)
+      const [pathDraft, setPathDraft] = useState('')
+      const seqRef = useRef(0)
+      async function load(target) {
+        const seq = ++seqRef.current
+        setLoading(true)
+        setError(null)
+        try {
+          const workspaces = ctx && ctx.workspaces
+          if (!workspaces || typeof workspaces.listDirectory !== 'function') throw new Error(t('project.browseUnavailable'))
+          const result = await workspaces.listDirectory(target || undefined)
+          if (seq !== seqRef.current) return
+          setListing(result)
+          setPathDraft(result.path)
+        } catch (err) {
+          if (seq !== seqRef.current) return
+          setError(String(err && err.message ? err.message : err))
+        } finally {
+          if (seq === seqRef.current) setLoading(false)
+        }
+      }
+      useEffect(() => { void load(startPath) }, [])
+      useEffect(() => {
+        const onKey = event => {
+          if (event.key === 'Escape') { event.stopPropagation(); onClose() }
+        }
+        document.addEventListener('keydown', onKey, true)
+        return () => document.removeEventListener('keydown', onKey, true)
+      }, [onClose])
+      const entries = listing ? listing.entries.filter(entry => showHidden || !entry.hidden) : []
+      return h('div', { className: 'nx-backdrop is-top', onMouseDown: event => { if (event.target === event.currentTarget) onClose() } },
+        h('div', { className: 'nx-dialog nx-browser', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('project.browseTitle') },
+          h('h3', { className: 'nx-dialog-title' }, t('project.browseTitle')),
+          h('div', { className: 'nx-browser-crumbs' },
+            listing ? listing.crumbs.map(crumb => h('button', {
+              key: crumb.path,
+              type: 'button',
+              className: 'nx-crumb-btn',
+              title: crumb.path,
+              onClick: () => { void load(crumb.path) },
+            }, crumb.name === '/' ? '/' : crumb.name)) : null,
+            h('span', { style: { flex: 1 } }),
+            h('button', { type: 'button', className: 'nx-btn nx-browser-path-btn', onClick: () => setEditingPath(value => !value) }, t('project.editPath'))),
+          editingPath ? h('div', { className: 'nx-browser-pathrow' },
+            h('input', {
+              value: pathDraft,
+              onChange: event => setPathDraft(event.target.value),
+              onKeyDown: event => { if (event.key === 'Enter') { event.preventDefault(); void load(pathDraft.trim()) } },
+            }),
+            h('button', { type: 'button', className: 'nx-btn', onClick: () => { void load(pathDraft.trim()) } }, t('project.go'))) : null,
+          h('div', { className: 'nx-browser-list' },
+            loading ? h('div', { className: 'nx-center' }, h('div', { className: 'nx-spinner' }))
+              : error ? h('div', { className: 'nx-tree-empty' }, error)
+              : entries.length === 0 ? h('div', { className: 'nx-tree-empty' }, t('file.empty'))
+              : entries.map(entry => h('button', {
+                key: entry.path,
+                type: 'button',
+                className: 'nx-row nx-browser-row',
+                onClick: () => { void load(entry.path) },
+              },
+                h('span', { className: 'nx-row-icon' }, h(IconFolder, { size: 14 })),
+                h('span', { className: 'nx-row-title' }, entry.name),
+                h('span', { className: 'nx-chevron' }, h(IconChevron, { size: 12 }))))),
+          listing && listing.truncated ? h('p', { className: 'nx-browser-note' }, t('project.truncated')) : null,
+          h('div', { className: 'nx-browser-foot' },
+            h('label', { className: 'nx-browser-hidden' },
+              h('input', { type: 'checkbox', checked: showHidden, onChange: event => setShowHidden(event.target.checked) }),
+              h('span', null, t('project.showHidden'))),
+            h('span', { style: { flex: 1 } }),
+            h('button', { type: 'button', className: 'nx-btn', onClick: onClose }, t('action.cancel')),
+            h('button', { type: 'button', className: 'nx-btn is-primary', disabled: !listing, onClick: () => listing && onPick(listing.path) }, t('project.select')))))
+    }
+
+    // ===== projects: add / rename dialog =====
+    function ProjectFormDialog({ t, ctx, project, onSubmit, onClose }) {
+      const [name, setName] = useState(project ? project.name : '')
+      const [path, setPath] = useState(project ? project.path : '')
+      const [busy, setBusy] = useState(false)
+      const [error, setError] = useState(null)
+      const [browserOpen, setBrowserOpen] = useState(false)
+      const inputRef = useRef(null)
+      useEffect(() => { if (inputRef.current) inputRef.current.focus() }, [])
+      async function browse() {
+        try {
+          const picked = await (ctx && ctx.workspaces && ctx.workspaces.pickDirectory ? ctx.workspaces.pickDirectory() : Promise.reject(new Error('unavailable')))
+          if (picked) {
+            setPath(picked)
+            if (!name.trim()) setName(baseName(picked))
+            return
+          }
+          if (picked === null) return
+        } catch {
+          /* native picker unavailable: fall back to the in-app browser */
+        }
+        setBrowserOpen(true)
+      }
+      async function submit(event) {
+        event.preventDefault()
+        if (busy) return
+        setBusy(true)
+        setError(null)
+        try {
+          await onSubmit(name.trim(), path.trim())
+        } catch (err) {
+          setError(String(err && err.message ? err.message : err))
+        } finally {
+          setBusy(false)
+        }
+      }
+      return h(Fragment, null,
+        h('div', { className: 'nx-backdrop', onMouseDown: event => { if (event.target === event.currentTarget && !browserOpen) onClose() } },
+          h('form', { className: 'nx-dialog nx-form', onSubmit: submit, role: 'dialog', 'aria-modal': 'true' },
+            h('h3', { className: 'nx-dialog-title' }, project ? t('project.editTitle') : t('project.addTitle')),
+            h('label', { className: 'nx-field' },
+              h('span', null, t('project.name')),
+              h('input', { ref: inputRef, value: name, maxLength: 80, placeholder: t('project.namePlaceholder'), onChange: event => setName(event.target.value) })),
+            project
+              ? h('div', { className: 'nx-field' },
+                h('span', null, t('project.path')),
+                h('code', { className: 'nx-field-code' }, project.path))
+              : h('label', { className: 'nx-field' },
+                h('span', null, t('project.path')),
+                h('div', { className: 'nx-pathrow' },
+                  h('input', { value: path, required: true, placeholder: t('project.pathPlaceholder'), onChange: event => setPath(event.target.value) }),
+                  h('button', { type: 'button', className: 'nx-btn', onClick: () => { void browse() } }, t('project.browse')))),
+            error ? h('p', { className: 'nx-form-error' }, error) : null,
+            h('div', { className: 'nx-dialog-actions' },
+              h('button', { type: 'button', className: 'nx-btn', onClick: onClose, disabled: busy }, t('action.cancel')),
+              h('button', { type: 'submit', className: 'nx-btn is-primary', disabled: busy }, busy ? t('save.saving') : (project ? t('action.rename') : t('project.add')))))),
+        browserOpen ? h(DirectoryBrowser, {
+          t, ctx,
+          startPath: path || undefined,
+          onPick: picked => {
+            setPath(picked)
+            if (!name.trim()) setName(baseName(picked))
+            setBrowserOpen(false)
+          },
+          onClose: () => setBrowserOpen(false),
+        }) : null)
+    }
+
+    // ===== projects: manage dialog =====
+    function ProjectManageDialog({ t, projects, onRename, onRemove, onReorder, onClose }) {
+      const [renaming, setRenaming] = useState(null)
+      const [confirm, setConfirm] = useState(null)
+      const [busy, setBusy] = useState(false)
+      const renameRef = useRef(null)
+      useEffect(() => {
+        if (renaming && renameRef.current) { renameRef.current.focus(); renameRef.current.select() }
+      }, [renaming && renaming.id])
+      async function commitRename() {
+        const current = renaming
+        if (!current) return
+        setRenaming(null)
+        const draft = current.draft.trim()
+        const item = projects.find(entry => entry.id === current.id)
+        if (draft && item && item.name !== draft) await onRename(current.id, draft)
+      }
+      async function move(index, delta) {
+        const ids = projects.map(item => item.id)
+        const target = index + delta
+        if (target < 0 || target >= ids.length) return
+        const moved = ids.splice(index, 1)[0]
+        ids.splice(target, 0, moved)
+        await onReorder(ids)
+      }
+      async function runRemove() {
+        if (!confirm || busy) return
+        setBusy(true)
+        try {
+          await onRemove(confirm.id)
+          setConfirm(null)
+        } finally {
+          setBusy(false)
+        }
+      }
+      return h(Fragment, null,
+        h('div', { className: 'nx-backdrop', onMouseDown: event => { if (event.target === event.currentTarget && !confirm) onClose() } },
+          h('div', { className: 'nx-dialog nx-manage', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('project.manageTitle') },
+            h('h3', { className: 'nx-dialog-title' }, t('project.manageTitle')),
+            projects.length === 0
+              ? h('div', { className: 'nx-tree-empty' },
+                h('div', { className: 'nx-empty-title' }, t('project.empty')),
+                h('div', { className: 'nx-empty-hint' }, t('project.emptyHint')))
+              : h('div', { className: 'nx-manage-list' }, projects.map((item, index) => h('div', { key: item.id, className: 'nx-manage-row' },
+                h('div', { className: 'nx-manage-main' },
+                  renaming && renaming.id === item.id
+                    ? h('input', {
+                      ref: renameRef,
+                      className: 'nx-rename',
+                      value: renaming.draft,
+                      maxLength: 80,
+                      onChange: event => setRenaming(prev => prev ? { ...prev, draft: event.target.value } : prev),
+                      onBlur: () => { void commitRename() },
+                      onKeyDown: event => {
+                        if (event.key === 'Enter') { event.preventDefault(); void commitRename() }
+                        else if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setRenaming(null) }
+                      },
+                    })
+                    : h('strong', null, item.name),
+                  h('small', { title: item.path }, item.path)),
+                h('div', { className: 'nx-manage-actions' },
+                  h('button', { type: 'button', className: 'nx-icon-btn', title: t('project.moveUp'), 'aria-label': t('project.moveUp'), disabled: index === 0, onClick: () => { void move(index, -1) } }, h(IconUp, { size: 13 })),
+                  h('button', { type: 'button', className: 'nx-icon-btn', title: t('project.moveDown'), 'aria-label': t('project.moveDown'), disabled: index === projects.length - 1, onClick: () => { void move(index, 1) } }, h(IconDown, { size: 13 })),
+                  h('button', { type: 'button', className: 'nx-icon-btn', title: t('action.rename'), 'aria-label': t('action.rename'), onClick: () => setRenaming({ id: item.id, draft: item.name }) }, h(IconEdit, { size: 13 })),
+                  h('button', { type: 'button', className: 'nx-icon-btn is-danger', title: t('action.delete'), 'aria-label': t('action.delete'), onClick: () => setConfirm(item) }, h(IconTrash, { size: 13 })))))),
+            h('div', { className: 'nx-dialog-actions' },
+              h('button', { type: 'button', className: 'nx-btn is-primary', onClick: onClose }, t('project.done'))))),
+        confirm ? h(ConfirmDialog, {
+          t,
+          title: t('project.deleteTitle'),
+          body: t('project.deleteBody', { name: confirm.name }),
+          onConfirm: () => { void runRemove() },
+          onCancel: () => { if (!busy) setConfirm(null) },
+          busy,
+        }) : null)
+    }
+
+    // ===== code pane (CodeMirror chunk wrapper) =====
+    function CodePane({ chunk, hostRef, value, lang, onChange, onSave }) {
+      const apiRef = useRef(null)
+      const lastEmitRef = useRef(null)
+      const handlersRef = useRef(null)
+      handlersRef.current = { onChange, onSave }
+      useEffect(() => {
+        const host = hostRef.current
+        if (!host || !chunk) return undefined
+        let api = null
+        try {
+          api = chunk.createCodeEditor({
+            element: host,
+            value,
+            lang,
+            onChange: next => {
+              lastEmitRef.current = next
+              handlersRef.current.onChange(next)
+            },
+            onSave: () => handlersRef.current.onSave(),
+          })
+        } catch {
+          return undefined
+        }
+        apiRef.current = api
+        lastEmitRef.current = value
+        return () => {
+          apiRef.current = null
+          api.destroy()
+        }
+      }, [chunk])
+      useEffect(() => {
+        const api = apiRef.current
+        if (!api) return
+        if (value === lastEmitRef.current) return
+        api.setValue(value)
+        lastEmitRef.current = value
+      }, [value])
+      useEffect(() => {
+        const api = apiRef.current
+        if (api) api.setLang(lang)
+      }, [lang])
+      return h('div', { className: 'nx-codepane', ref: hostRef })
+    }
+
+    // ===== project workspace =====
+    function ProjectView({ t, ctx, project, switcher, onActiveFile }) {
+      const [dirs, setDirs] = useState({})
+      const [expanded, setExpanded] = useState({})
+      const [active, setActive] = useState(null)
+      const [fileLoading, setFileLoading] = useState(false)
+      const [fileError, setFileError] = useState(null)
+      const [saveStatus, setSaveStatus] = useState('saved')
+      const [saveError, setSaveError] = useState(null)
+      const [conflict, setConflict] = useState(null)
+      const [preview, setPreview] = useState(false)
+      const [query, setQuery] = useState('')
+      const [results, setResults] = useState(null)
+      const [searching, setSearching] = useState(false)
+      const [menu, setMenu] = useState(null)
+      const [renaming, setRenaming] = useState(null)
+      const [creating, setCreating] = useState(null)
+      const [confirm, setConfirm] = useState(null)
+      const [confirmBusy, setConfirmBusy] = useState(false)
+      const [toast, setToast] = useState(null)
+      const [codeChunk, setCodeChunk] = useState(null)
+      const [codeStatus, setCodeStatus] = useState('idle')
+      const [sideOpen, setSideOpen] = useState(false)
+      const [navCollapsed, setNavCollapsed] = useState(() => readStorage(LS.nav, 'open') === 'closed')
+      const narrow = useIsNarrow()
+
+      const activeRef = useRef(null)
+      const pendingRef = useRef(null)
+      const timerRef = useRef(null)
+      const savingRef = useRef(null)
+      const loadSeqRef = useRef(0)
+      const searchSeqRef = useRef(0)
+      const dirSeqRef = useRef({})
+      const codeHostRef = useRef(null)
+      const renameRef = useRef(null)
+      const createInputRef = useRef(null)
+      const createCommittedRef = useRef(false)
+      const searchRef = useRef(null)
+
+      useEffect(() => { activeRef.current = active }, [active])
+
+      function showToast(text) { setToast({ id: Date.now(), text }) }
+      useEffect(() => {
+        if (!toast) return undefined
+        const timer = setTimeout(() => setToast(null), 4200)
+        return () => clearTimeout(timer)
+      }, [toast])
+
+      async function loadDir(rel, force) {
+        const seq = (dirSeqRef.current[rel] || 0) + 1
+        dirSeqRef.current[rel] = seq
+        setDirs(prev => ({ ...prev, [rel]: { status: 'loading', entries: (prev[rel] && prev[rel].entries) || [] } }))
+        try {
+          const payload = await api.fsTree(project.id, rel)
+          if (dirSeqRef.current[rel] !== seq) return
+          setDirs(prev => ({ ...prev, [rel]: { status: 'ready', entries: payload.entries, truncated: payload.truncated } }))
+        } catch (error) {
+          if (dirSeqRef.current[rel] !== seq) return
+          setDirs(prev => ({ ...prev, [rel]: { status: 'error', entries: [], error: String(error && error.message ? error.message : error) } }))
+        }
+      }
+
+      useEffect(() => {
+        setDirs({})
+        setExpanded({})
+        setActive(null)
+        setFileError(null)
+        setConflict(null)
+        setQuery('')
+        setResults(null)
+        setPreview(false)
+        pendingRef.current = null
+        onActiveFile(null)
+        void loadDir('')
+      }, [project.id])
+
+      function toggleDir(rel) {
+        setExpanded(prev => {
+          const next = { ...prev, [rel]: !prev[rel] }
+          if (next[rel] && !dirs[rel]) void loadDir(rel)
+          return next
+        })
+      }
+
+      async function flush() {
+        if (timerRef.current) { clearTimeout(timerRef.current); timerRef.current = null }
+        if (pendingRef.current) await pump()
+        else if (savingRef.current) await savingRef.current
+      }
+
+      function scheduleSave(next) {
+        if (!next) return
+        pendingRef.current = {
+          project: project.id,
+          path: next.rel,
+          content: next.content,
+          baseMtime: next.mtime,
+        }
+        setSaveStatus('dirty')
+        if (timerRef.current) clearTimeout(timerRef.current)
+        timerRef.current = setTimeout(() => { timerRef.current = null; void pump() }, 550)
+      }
+
+      async function pump() {
+        if (savingRef.current) return savingRef.current
+        const run = (async () => {
+          while (pendingRef.current) {
+            const snapshot = pendingRef.current
+            pendingRef.current = null
+            setSaveStatus('saving')
+            try {
+              const payload = await api.action('fsSave', snapshot)
+              setActive(prev => prev && prev.rel === snapshot.path
+                ? { ...prev, mtime: payload.mtime, size: payload.size }
+                : prev)
+              setSaveError(null)
+              setConflict(null)
+            } catch (error) {
+              const message = String(error && error.message ? error.message : error)
+              if (error && error.status === 409) {
+                setConflict(snapshot.path)
+                setSaveStatus('error')
+                setSaveError(message)
+                return
+              }
+              pendingRef.current = pendingRef.current || snapshot
+              setSaveStatus('error')
+              setSaveError(message)
+              showToast(t('error.saveToast', { error: message }))
+              return
+            }
+          }
+          setSaveStatus('saved')
+        })()
+        savingRef.current = run
+        try {
+          await run
+        } finally {
+          savingRef.current = null
+          if (pendingRef.current) void pump()
+        }
+        return run
+      }
+
+      async function openFile(rel) {
+        setSideOpen(false)
+        setMenu(null)
+        await flush()
+        const seq = ++loadSeqRef.current
+        setFileLoading(true)
+        setFileError(null)
+        setConflict(null)
+        try {
+          const payload = await api.fsFile(project.id, rel)
+          if (seq !== loadSeqRef.current) return
+          setActive({ rel: payload.path, content: payload.content, mtime: payload.mtime, size: payload.size, lang: payload.lang })
+          setPreview(false)
+          setSaveStatus('saved')
+          setSaveError(null)
+          onActiveFile(joinProjectPath(project.path, payload.path))
+          if (payload.lang === 'markdown' || payload.lang === 'plain') {
+            // markdown still edits in the code pane; preview is a toggle
+          }
+          setCodeStatus(prev => prev === 'ready' ? prev : 'loading')
+          loadCodeChunk().then(chunk => {
+            if (seq !== loadSeqRef.current) return
+            setCodeChunk(chunk)
+            setCodeStatus('ready')
+          }, () => {
+            if (seq !== loadSeqRef.current) return
+            setCodeStatus('error')
+          })
+        } catch (error) {
+          if (seq !== loadSeqRef.current) return
+          setActive(null)
+          setFileError(String(error && error.message ? error.message : error))
+          onActiveFile(null)
+        } finally {
+          if (seq === loadSeqRef.current) setFileLoading(false)
+        }
+      }
+
+      function updateContent(value) {
+        const current = activeRef.current
+        if (!current) return
+        const next = { ...current, content: value }
+        setActive(next)
+        scheduleSave(next)
+      }
+
+      async function reloadActive() {
+        const current = activeRef.current
+        if (!current) return
+        pendingRef.current = null
+        if (timerRef.current) { clearTimeout(timerRef.current); timerRef.current = null }
+        try {
+          const payload = await api.fsFile(project.id, current.rel)
+          setActive({ rel: payload.path, content: payload.content, mtime: payload.mtime, size: payload.size, lang: payload.lang })
+          setConflict(null)
+          setSaveStatus('saved')
+          setSaveError(null)
+        } catch (error) {
+          showToast(t('error.action') + ': ' + String(error && error.message ? error.message : error))
+        }
+      }
+
+      async function overwriteActive() {
+        const current = activeRef.current
+        if (!current) return
+        pendingRef.current = null
+        try {
+          const payload = await api.action('fsSave', { project: project.id, path: current.rel, content: current.content })
+          setActive(prev => prev ? { ...prev, mtime: payload.mtime, size: payload.size } : prev)
+          setConflict(null)
+          setSaveStatus('saved')
+          setSaveError(null)
+        } catch (error) {
+          showToast(t('error.saveToast', { error: String(error && error.message ? error.message : error) }))
+        }
+      }
+
+      // external-change watch: focus + slow poll while a file is open
+      useEffect(() => {
+        let stopped = false
+        async function check() {
+          const current = activeRef.current
+          if (stopped || !current || document.hidden) return
+          if (pendingRef.current || savingRef.current) return
+          try {
+            const payload = await api.fsFile(project.id, current.rel)
+            if (stopped) return
+            const latest = activeRef.current
+            if (!latest || latest.rel !== current.rel) return
+            if (payload.mtime === latest.mtime) return
+            if (pendingRef.current || savingRef.current) { setConflict(latest.rel); return }
+            setActive({ rel: payload.path, content: payload.content, mtime: payload.mtime, size: payload.size, lang: payload.lang })
+          } catch {
+            /* transient read errors: the next tick retries */
+          }
+        }
+        const onFocus = () => { void check() }
+        window.addEventListener('focus', onFocus)
+        const interval = setInterval(() => { void check() }, 8000)
+        return () => {
+          stopped = true
+          window.removeEventListener('focus', onFocus)
+          clearInterval(interval)
+        }
+      }, [project.id])
+
+      // search
+      useEffect(() => {
+        const q = query.trim()
+        if (!q) {
+          searchSeqRef.current += 1
+          setResults(null)
+          setSearching(false)
+          return undefined
+        }
+        const seq = ++searchSeqRef.current
+        setSearching(true)
+        const timer = setTimeout(() => {
+          api.fsSearch(project.id, q).then(payload => {
+            if (seq !== searchSeqRef.current) return
+            setResults(payload.results)
+            setSearching(false)
+          }, () => {
+            if (seq !== searchSeqRef.current) return
+            setResults([])
+            setSearching(false)
+          })
+        }, 250)
+        return () => clearTimeout(timer)
+      }, [query, project.id])
+
+      // create / rename / delete
+      function beginCreate(dir, kind) {
+        createCommittedRef.current = false
+        setCreating({ dir, kind, draft: '' })
+        setMenu(null)
+        setQuery('')
+        if (dir) setExpanded(prev => ({ ...prev, [dir]: true }))
+      }
+
+      async function commitCreate() {
+        if (createCommittedRef.current) return
+        createCommittedRef.current = true
+        const current = creating
+        setCreating(null)
+        if (!current) return
+        const name = current.draft.trim()
+        if (!name || name.includes('/') || name === '.' || name === '..') return
+        const rel = current.dir ? current.dir + '/' + name : name
+        try {
+          if (current.kind === 'dir') {
+            await api.action('fsCreateFolder', { project: project.id, path: rel })
+          } else {
+            await api.action('fsCreateFile', { project: project.id, path: rel })
+          }
+          await loadDir(current.dir)
+          if (current.kind === 'file') void openFile(rel)
+        } catch (error) {
+          showToast(t('error.action') + ': ' + String(error && error.message ? error.message : error))
+        }
+      }
+
+      async function commitRename() {
+        const current = renaming
+        if (!current) return
+        setRenaming(null)
+        const draft = current.draft.trim()
+        if (!draft || draft.includes('/') || draft === '.' || draft === '..') return
+        if (draft === baseName(current.rel)) return
+        try {
+          const payload = await api.action('fsRename', { project: project.id, path: current.rel, to: draft })
+          await loadDir(parentRel(current.rel))
+          const latest = activeRef.current
+          if (latest && latest.rel === current.rel) {
+            setActive(prev => prev ? { ...prev, rel: payload.to } : prev)
+            onActiveFile(joinProjectPath(project.path, payload.to))
+          }
+          setExpanded(prev => {
+            if (!prev[current.rel]) return prev
+            const next = { ...prev }
+            delete next[current.rel]
+            next[payload.to] = true
+            return next
+          })
+        } catch (error) {
+          showToast(t('error.action') + ': ' + String(error && error.message ? error.message : error))
+        }
+      }
+
+      async function runDelete() {
+        if (!confirm || confirmBusy) return
+        setConfirmBusy(true)
+        try {
+          await flush()
+          await api.action('fsDelete', { project: project.id, path: confirm.rel })
+          await loadDir(parentRel(confirm.rel))
+          const latest = activeRef.current
+          if (latest && (latest.rel === confirm.rel || latest.rel.startsWith(confirm.rel + '/'))) {
+            setActive(null)
+            onActiveFile(null)
+          }
+          setConfirm(null)
+        } catch (error) {
+          showToast(t('error.action') + ': ' + String(error && error.message ? error.message : error))
+        } finally {
+          setConfirmBusy(false)
+        }
+      }
+
+      function openMenu(event, kind, item) {
+        event.preventDefault()
+        event.stopPropagation()
+        const rect = event.currentTarget.getBoundingClientRect()
+        setMenu({ kind, item, x: rect.right - 196, y: rect.bottom + 4 })
+      }
+
+      function menuItems() {
+        if (!menu) return []
+        const item = menu.item
+        if (menu.kind === 'dir') {
+          return [
+            { key: 'newfile', label: t('file.newFile'), icon: h(IconFilePlus, { size: 14 }), onSelect: () => beginCreate(item.rel, 'file') },
+            { key: 'newdir', label: t('file.newFolder'), icon: h(IconFolderPlus, { size: 14 }), onSelect: () => beginCreate(item.rel, 'dir') },
+            { key: 'rename', label: t('action.rename'), onSelect: () => { setMenu(null); setRenaming({ rel: item.rel, kind: 'dir', draft: item.name }) } },
+            { separator: true },
+            { key: 'delete', label: t('action.delete'), danger: true, icon: h(IconTrash, { size: 14 }), onSelect: () => setConfirm({ kind: 'dir', rel: item.rel, name: item.name }) },
+          ]
+        }
+        return [
+          { key: 'copy', label: t('file.copyPath'), icon: h(IconExternal, { size: 14 }), onSelect: () => { void copyText(joinProjectPath(project.path, item.rel)).then(() => showToast(t('file.copied')), () => {}) } },
+          { key: 'rename', label: t('action.rename'), onSelect: () => { setMenu(null); setRenaming({ rel: item.rel, kind: 'file', draft: item.name }) } },
+          { separator: true },
+          { key: 'delete', label: t('action.delete'), danger: true, icon: h(IconTrash, { size: 14 }), onSelect: () => setConfirm({ kind: 'file', rel: item.rel, name: item.name }) },
+        ]
+      }
+
+      // keyboard
+      useEffect(() => {
+        const onKey = event => {
+          const mod = event.metaKey || event.ctrlKey
+          if (!mod) return
+          const key = String(event.key || '').toLowerCase()
+          if (key === 's') {
+            event.preventDefault()
+            void flush()
+          } else if (key === 'p' && !event.altKey) {
+            event.preventDefault()
+            if (narrow) setSideOpen(true)
+            else setNavCollapsed(false)
+            setTimeout(() => { if (searchRef.current) searchRef.current.focus() }, 60)
+          } else if (key === '\\') {
+            event.preventDefault()
+            if (narrow) setSideOpen(value => !value)
+            else setNavCollapsed(value => !value)
+          }
+        }
+        window.addEventListener('keydown', onKey)
+        return () => window.removeEventListener('keydown', onKey)
+      })
+
+      useEffect(() => () => {
+        if (timerRef.current) clearTimeout(timerRef.current)
+        const snapshot = pendingRef.current
+        if (!snapshot) return
+        try {
+          fetch(apiUrl('/action'), {
+            method: 'POST',
+            credentials: 'same-origin',
+            keepalive: true,
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ action: 'fsSave', ...snapshot }),
+          }).catch(() => {})
+        } catch {
+          /* unmount is best-effort */
+        }
+      }, [])
+
+      useEffect(() => {
+        if (renaming && renameRef.current) { renameRef.current.focus(); renameRef.current.select() }
+      }, [renaming && renaming.rel])
+      useEffect(() => {
+        if (creating && createInputRef.current) createInputRef.current.focus()
+      }, [creating && creating.dir, creating && creating.kind])
+
+      const isMarkdown = active && active.lang === 'markdown'
+      const renderedPreview = useMemo(() => {
+        if (!active || !preview) return null
+        return renderMarkdown(h, React, active.content, t)
+      }, [active && active.content, preview, t])
+
+      function renderRenameInput() {
+        return h('input', {
+          ref: renameRef,
+          className: 'nx-rename',
+          value: renaming.draft,
+          maxLength: 200,
+          onClick: event => event.stopPropagation(),
+          onChange: event => setRenaming(prev => prev ? { ...prev, draft: event.target.value } : prev),
+          onBlur: () => { void commitRename() },
+          onKeyDown: event => {
+            if (event.key === 'Enter') { event.preventDefault(); void commitRename() }
+            else if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setRenaming(null) }
+          },
+        })
+      }
+
+      function renderCreateRow() {
+        return h('div', { className: 'nx-row nx-create-row' },
+          h('span', { className: 'nx-row-icon' }, creating.kind === 'dir' ? h(IconFolder, { size: 14 }) : h(IconPage, { size: 14 })),
+          h('input', {
+            ref: createInputRef,
+            className: 'nx-rename',
+            value: creating.draft,
+            maxLength: 200,
+            placeholder: creating.kind === 'dir' ? t('file.folderPlaceholder') : t('file.namePlaceholder'),
+            onChange: event => setCreating(prev => prev ? { ...prev, draft: event.target.value } : prev),
+            onBlur: () => { void commitCreate() },
+            onKeyDown: event => {
+              if (event.key === 'Enter') { event.preventDefault(); void commitCreate() }
+              else if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setCreating(null) }
+            },
+          }))
+      }
+
+      function renderDir(rel) {
+        const entry = dirs[rel]
+        if (!entry || entry.status === 'loading') {
+          return h('div', { className: 'nx-tree-empty', key: rel + ':loading' }, h('div', { className: 'nx-spinner' }))
+        }
+        if (entry.status === 'error') {
+          return h('div', { className: 'nx-tree-empty', key: rel + ':error' },
+            h('div', null, entry.error),
+            h('button', { type: 'button', className: 'nx-btn', onClick: () => { void loadDir(rel) } }, t('action.retry')))
+        }
+        const rows = []
+        entry.entries.forEach(item => {
+          if (item.kind === 'dir') {
+            const open = !!expanded[item.rel]
+            const isRenaming = renaming && renaming.rel === item.rel
+            rows.push(h('div', { key: item.rel, className: 'nx-folder' },
+              h('div', {
+                className: 'nx-row nx-folder-row',
+                role: 'treeitem',
+                'aria-expanded': open,
+                onClick: () => { if (!isRenaming) toggleDir(item.rel) },
+                onContextMenu: event => openMenu(event, 'dir', item),
+              },
+                h('span', { className: 'nx-chevron' + (open ? ' is-open' : '') }, h(IconChevron, { size: 13 })),
+                h('span', { className: 'nx-row-icon' }, h(IconFolder, { size: 14 })),
+                isRenaming ? renderRenameInput() : h('span', { className: 'nx-row-title' }, item.name),
+                h('button', {
+                  type: 'button',
+                  className: 'nx-row-menu',
+                  title: t('action.openMenu'),
+                  'aria-label': t('action.openMenu'),
+                  onClick: event => openMenu(event, 'dir', item),
+                }, h(IconMore, { size: 14 }))),
+              open ? h('div', { className: 'nx-folder-children' }, renderDir(item.rel)) : null))
+          } else {
+            const isActive = active && active.rel === item.rel
+            const isRenaming = renaming && renaming.rel === item.rel
+            rows.push(h('div', {
+              key: item.rel,
+              className: 'nx-row nx-note-row' + (isActive ? ' is-active' : ''),
+              role: 'treeitem',
+              'aria-selected': isActive,
+              onClick: () => { if (!isRenaming) void openFile(item.rel) },
+              onContextMenu: event => openMenu(event, 'file', item),
+            },
+              h('span', { className: 'nx-row-icon' }, h(IconPage, { size: 14 })),
+              isRenaming ? renderRenameInput() : h('span', { className: 'nx-row-title' }, item.name),
+              isActive && saveStatus !== 'saved' ? h('span', { className: 'nx-dirty-dot' }) : null,
+              h('button', {
+                type: 'button',
+                className: 'nx-row-menu',
+                title: t('action.openMenu'),
+                'aria-label': t('action.openMenu'),
+                onClick: event => openMenu(event, 'file', item),
+              }, h(IconMore, { size: 14 }))))
+          }
+        })
+        if (creating && creating.dir === rel) rows.push(h(Fragment, { key: ':create' }, renderCreateRow()))
+        if (!entry.entries.length && !(creating && creating.dir === rel)) {
+          rows.push(h('div', { className: 'nx-tree-empty', key: ':empty' }, t('file.empty')))
+        }
+        if (entry.truncated) rows.push(h('div', { className: 'nx-tree-empty', key: ':truncated' }, t('project.truncated')))
+        return rows
+      }
+
+      const showSearch = query.trim().length > 0
+      let treeBody
+      if (showSearch) {
+        treeBody = h(Fragment, null,
+          h('div', { className: 'nx-tree-head' },
+            h('span', null, t('search.results')),
+            searching ? h('span', { className: 'nx-tree-note' }, t('search.searching')) : null),
+          results === null
+            ? h('div', { className: 'nx-tree-empty' }, t('search.searching'))
+            : results.length === 0
+              ? h('div', { className: 'nx-tree-empty' }, t('file.searchEmpty'))
+              : results.map((result, index) => h('div', {
+                key: result.rel + ':' + result.line + ':' + index,
+                className: 'nx-row nx-result-row',
+                role: 'button',
+                tabIndex: 0,
+                onClick: () => { void openFile(result.rel) },
+                onKeyDown: event => { if (event.key === 'Enter') { event.preventDefault(); void openFile(result.rel) } },
+              },
+                h('span', { className: 'nx-row-icon' }, h(IconPage, { size: 14 })),
+                h('span', { className: 'nx-result-body' },
+                  h('span', { className: 'nx-row-title' }, result.rel + ':' + result.line),
+                  h('span', { className: 'nx-result-snippet' }, h(Highlight, { text: result.snippet, query: query.trim() }))))))
+      } else {
+        treeBody = h(Fragment, null,
+          h('div', { className: 'nx-tree-head' },
+            h('span', null, t('file.tree')),
+            h('span', { className: 'nx-tree-note' }, project.name)),
+          renderDir(''))
+      }
+
+      const saveText = saveStatus === 'saving' ? t('save.saving')
+        : saveStatus === 'dirty' ? t('save.dirty')
+        : saveStatus === 'error' ? t('save.error')
+        : t('save.saved')
+
+      function renderTopbar() {
+        return h('div', { className: 'nx-top' },
+          h('button', {
+            type: 'button',
+            className: 'nx-icon-btn nx-side-toggle',
+            title: t('action.sidebar'),
+            'aria-label': t('action.sidebar'),
+            onClick: () => { if (narrow) setSideOpen(true); else setNavCollapsed(false) },
+          }, h(IconPanelLeft, { size: 17 })),
+          h('div', { className: 'nx-crumb' },
+            h('span', { className: 'nx-crumb-folder' }, project.name),
+            active ? h('span', { className: 'nx-crumb-sep' }, '/') : null,
+            active ? h('span', { className: 'nx-crumb-title', title: active.rel }, active.rel) : null),
+          h('div', { className: 'nx-top-actions' },
+            active ? (saveStatus === 'error'
+              ? h('button', {
+                type: 'button',
+                className: 'nx-save is-error',
+                title: (saveError || '') + ' · ' + t('save.retryHint'),
+                onClick: () => { void pump() },
+              }, h('span', { className: 'nx-save-dot' }), h('span', { className: 'nx-save-text' }, saveText))
+              : h('span', { className: 'nx-save is-' + saveStatus, title: saveText },
+                h('span', { className: 'nx-save-dot' }), h('span', { className: 'nx-save-text' }, saveText))) : null,
+            active ? h('button', {
+              type: 'button',
+              className: 'nx-icon-btn',
+              title: t('file.refresh'),
+              'aria-label': t('file.refresh'),
+              onClick: () => { void reloadActive() },
+            }, h(IconRefresh, { size: 15 })) : null,
+            isMarkdown ? h('div', { className: 'nx-seg', role: 'group' },
+              h('button', {
+                type: 'button',
+                className: 'nx-seg-btn',
+                'aria-pressed': !preview,
+                onClick: () => setPreview(false),
+              }, h(IconEdit, { size: 14 }), h('span', { className: 'nx-seg-label' }, t('file.edit'))),
+              h('button', {
+                type: 'button',
+                className: 'nx-seg-btn',
+                'aria-pressed': preview,
+                onClick: () => setPreview(true),
+              }, h(IconEye, { size: 14 }), h('span', { className: 'nx-seg-label' }, t('file.preview')))) : null,
+            active ? h('button', {
+              type: 'button',
+              className: 'nx-icon-btn',
+              title: t('action.more'),
+              'aria-label': t('action.more'),
+              onClick: event => {
+                const rect = event.currentTarget.getBoundingClientRect()
+                setMenu({ kind: 'file', item: { rel: active.rel, name: baseName(active.rel) }, x: rect.right - 196, y: rect.bottom + 6 })
+              },
+            }, h(IconMore, { size: 17 })) : null))
+      }
+
+      function renderDocument() {
+        if (fileLoading) {
+          return h('div', { className: 'nx-center' }, h('div', { className: 'nx-spinner' }), h('span', null, t('file.loading')))
+        }
+        if (fileError) {
+          return h('div', { className: 'nx-center' },
+            h('h2', { className: 'nx-center-title' }, t('file.loadFailed')),
+            h('p', { className: 'nx-center-code' }, fileError),
+            h('button', { type: 'button', className: 'nx-btn', onClick: () => setFileError(null) }, t('action.close')))
+        }
+        if (!active) {
+          return h('div', { className: 'nx-center' },
+            h('div', { className: 'nx-empty-art' }, h(IconFolder, { size: 34 })),
+            h('h2', { className: 'nx-center-title' }, t('file.emptyTitle')),
+            h('p', { className: 'nx-center-body' }, t('file.emptyBody', { name: project.name })),
+            h('p', { className: 'nx-center-code' }, project.path))
+        }
+        return h('div', { className: 'nx-doc' },
+          conflict ? h(RichNotice, {
+            tone: 'warn',
+            title: t('file.external'),
+            body: t('file.externalBody'),
+            actions: [
+              { key: 'reload', label: t('file.reload'), primary: true, onClick: () => { void reloadActive() } },
+              { key: 'overwrite', label: t('file.overwrite'), onClick: () => { void overwriteActive() } },
+            ],
+          }) : null,
+          h('div', { className: 'nx-doc-body' },
+            h('div', { className: 'nx-panes' },
+              preview && isMarkdown
+                ? h('div', { className: 'nx-pane nx-previewpane' },
+                  h('article', { className: 'nx-markdown' }, renderedPreview ? renderedPreview.nodes : null))
+                : codeStatus === 'ready' && codeChunk
+                  ? h(CodePane, {
+                    key: active.rel,
+                    chunk: codeChunk,
+                    hostRef: codeHostRef,
+                    value: active.content,
+                    lang: active.lang,
+                    onChange: updateContent,
+                    onSave: () => { void flush() },
+                  })
+                  : codeStatus === 'error'
+                    ? h('div', { className: 'nx-pane nx-editorpane' },
+                      h('textarea', {
+                        className: 'nx-editor',
+                        value: active.content,
+                        spellCheck: false,
+                        onChange: event => updateContent(event.target.value),
+                        onKeyDown: event => {
+                          if (event.key === 'Tab') {
+                            event.preventDefault()
+                            const el = event.currentTarget
+                            const start = el.selectionStart
+                            const end = el.selectionEnd
+                            const next = active.content.slice(0, start) + '  ' + active.content.slice(end)
+                            updateContent(next)
+                            requestAnimationFrame(() => { try { el.setSelectionRange(start + 2, start + 2) } catch {} })
+                          }
+                        },
+                      }))
+                    : h('div', { className: 'nx-rich-loading' }, h('div', { className: 'nx-spinner' }), h('span', null, t('code.loading'))))))
+      }
+
+      return h('div', { className: 'nx-root' + (sideOpen ? ' is-side-open' : '') },
+        h('div', { className: 'nx-shell' + (navCollapsed && !narrow ? ' is-nav-collapsed' : '') },
+          h('aside', { className: 'nx-side', 'aria-label': t('file.tree') },
+            h('div', { className: 'nx-side-head' },
+              h('div', { className: 'nx-brand' },
+                h('span', { className: 'nx-brand-mark' }, h(IconFolder, { size: 16 })),
+                switcher),
+              h('button', {
+                type: 'button',
+                className: 'nx-icon-btn nx-side-collapse',
+                title: narrow ? t('action.close') : t('action.collapseSidebar'),
+                'aria-label': narrow ? t('action.close') : t('action.collapseSidebar'),
+                onClick: () => { if (narrow) setSideOpen(false); else setNavCollapsed(true) },
+              }, h(IconPanelLeft, { size: 17 }))),
+            h('div', { className: 'nx-search' },
+              h(IconSearch, { size: 14 }),
+              h('input', {
+                ref: searchRef,
+                type: 'search',
+                value: query,
+                placeholder: t('file.searchPlaceholder'),
+                'aria-label': t('file.searchPlaceholder'),
+                onChange: event => setQuery(event.target.value),
+                onKeyDown: event => {
+                  if (event.key === 'Escape') { setQuery(''); event.currentTarget.blur() }
+                },
+              }),
+              h('kbd', null, '⌘P')),
+            h('div', { className: 'nx-newrow' },
+              h('button', { type: 'button', className: 'nx-newpage', onClick: () => beginCreate('', 'file') },
+                h(IconFilePlus, { size: 15 }), h('span', null, t('file.newFile'))),
+              h('button', {
+                type: 'button',
+                className: 'nx-icon-btn',
+                title: t('file.newFolder'),
+                'aria-label': t('file.newFolder'),
+                onClick: () => beginCreate('', 'dir'),
+              }, h(IconFolderPlus, { size: 16 }))),
+            h('div', { className: 'nx-tree-scroll' }, treeBody),
+            h('div', { className: 'nx-side-foot', title: project.path },
+              h('span', { className: 'nx-foot-path' }, project.path))),
+          h('main', { className: 'nx-main' },
+            renderTopbar(),
+            renderDocument())),
+        sideOpen ? h('div', { className: 'nx-scrim', onClick: () => setSideOpen(false) }) : null,
+        menu ? h(FloatMenu, { x: menu.x, y: menu.y, items: menuItems(), onClose: () => setMenu(null) }) : null,
+        confirm ? h(ConfirmDialog, {
+          t,
+          title: confirm.kind === 'dir' ? t('file.deleteDirTitle') : t('file.deleteFileTitle'),
+          body: confirm.kind === 'dir' ? t('file.deleteDirBody', { name: confirm.name }) : t('file.deleteFileBody', { name: confirm.name }),
+          onConfirm: () => { void runDelete() },
+          onCancel: () => { if (!confirmBusy) setConfirm(null) },
+          busy: confirmBusy,
+        }) : null,
+        toast ? h('div', { className: 'nx-toast', role: 'status' }, toast.text) : null)
+    }
+
+    // ===== session dock =====
+    function toolSummary(name, args) {
+      let parsed = null
+      try { parsed = JSON.parse(args) } catch { parsed = null }
+      if (parsed && typeof parsed === 'object') {
+        const keys = ['command', 'file_path', 'path', 'pattern', 'query', 'url', 'description', 'prompt']
+        for (const key of keys) {
+          if (typeof parsed[key] === 'string' && parsed[key]) {
+            const value = parsed[key].replace(/\s+/g, ' ')
+            return value.length > 90 ? value.slice(0, 90) + '…' : value
+          }
+        }
+      }
+      const flat = String(args || '').replace(/\s+/g, ' ')
+      return flat.length > 90 ? flat.slice(0, 90) + '…' : flat
+    }
+
+    function DockAssistant({ text, t }) {
+      const rendered = useMemo(() => renderMarkdown(h, React, text, t), [text, t])
+      return h('article', { className: 'nx-markdown nx-dock-markdown' }, rendered.nodes)
+    }
+
+    function DockRow({ row, t, onHandle }) {
+      if (row.kind === 'user') {
+        return h('div', { className: 'nx-dock-msg is-user' }, row.text)
+      }
+      if (row.kind === 'assistant') {
+        return h('div', { className: 'nx-dock-msg is-bot' }, h(DockAssistant, { text: row.text, t }))
+      }
+      if (row.kind === 'tool') {
+        return h('details', { className: 'nx-dock-tool' + (row.failed ? ' is-failed' : '') },
+          h('summary', null,
+            h('span', { className: 'nx-dock-tool-name' }, row.name),
+            h('span', { className: 'nx-dock-tool-summary' }, toolSummary(row.name, row.args)),
+            h('span', { className: 'nx-dock-tool-state' }, row.executing ? '…' : row.failed ? '✕' : '✓')),
+          row.args ? h('pre', { className: 'nx-dock-tool-pre' }, row.args) : null,
+          row.result ? h('pre', { className: 'nx-dock-tool-pre' }, row.result) : null)
+      }
+      if (row.kind === 'error') {
+        return h('div', { className: 'nx-dock-error' }, row.text)
+      }
+      if (row.kind === 'approval') {
+        return h('div', { className: 'nx-dock-approval' },
+          h('div', null,
+            h('strong', null, t('dock.approval')),
+            h('span', null, ' ' + t('dock.approvalBody', { tool: row.toolName || 'tool' }))),
+          h('button', { type: 'button', className: 'nx-btn', onClick: onHandle }, t('dock.handle')))
+      }
+      return h('div', { className: 'nx-dock-notice' }, row.text)
+    }
+
+    function SessionDock({ t, ctx, project, currentFile, onClose }) {
+      const [view, setView] = useState(null)
+      const [error, setError] = useState(null)
+      const [text, setText] = useState('')
+      const [sending, setSending] = useState(false)
+      const [quoteOn, setQuoteOn] = useState(false)
+      const [toast, setToast] = useState(null)
+      const scrollerRef = useRef(null)
+      const inputRef = useRef(null)
+      const sendingRef = useRef(false)
+      const viewRef = useRef(null)
+      useEffect(() => { viewRef.current = view }, [view])
+      useEffect(() => { sendingRef.current = sending }, [sending])
+
+      function showToast(message) { setToast({ id: Date.now(), text: message }) }
+      useEffect(() => {
+        if (!toast) return undefined
+        const timer = setTimeout(() => setToast(null), 4200)
+        return () => clearTimeout(timer)
+      }, [toast])
+
+      async function refresh() {
+        const payload = await api.sessionEvents(project.id)
+        setView(payload)
+        setError(null)
+        return payload
+      }
+
+      useEffect(() => {
+        let stopped = false
+        let timer = null
+        setView(null)
+        setError(null)
+        setText('')
+        setQuoteOn(false)
+        async function tick() {
+          if (stopped) return
+          try {
+            const payload = await api.sessionEvents(project.id)
+            if (stopped) return
+            setView(payload)
+            setError(null)
+            const fast = payload.phase === 'running' || payload.phase === 'approval' || sendingRef.current
+            timer = setTimeout(tick, fast ? 900 : 4000)
+          } catch (err) {
+            if (stopped) return
+            setError(String(err && err.message ? err.message : err))
+            timer = setTimeout(tick, 6000)
+          }
+        }
+        api.action('sessionOpen', { project: project.id }).then(payload => {
+          if (stopped) return
+          setView({ sessionId: payload.sessionId, phase: payload.phase, model: payload.model, rows: [] })
+          void tick()
+        }, err => {
+          if (stopped) return
+          setError(String(err && err.message ? err.message : err))
+        })
+        return () => {
+          stopped = true
+          if (timer) clearTimeout(timer)
+        }
+      }, [project.id])
+
+      useEffect(() => {
+        const el = scrollerRef.current
+        if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+      }, [view && view.rows.length, view && view.phase])
+
+      useEffect(() => {
+        const el = inputRef.current
+        if (!el) return
+        el.style.height = 'auto'
+        el.style.height = Math.min(el.scrollHeight, 140) + 'px'
+      }, [text])
+
+      async function send() {
+        const message = text.trim()
+        if (!message || sending) return
+        const full = quoteOn && currentFile ? currentFile + '\n\n' + message : message
+        setText('')
+        setSending(true)
+        setView(prev => prev ? {
+          ...prev,
+          phase: 'running',
+          rows: [...prev.rows, { kind: 'user', seq: 'local-' + Date.now(), text: full }],
+        } : prev)
+        try {
+          await api.action('sessionPrompt', { project: project.id, text: full })
+          await refresh()
+        } catch (err) {
+          showToast(t('dock.sendFailed', { error: String(err && err.message ? err.message : err) }))
+          try { await refresh() } catch { /* keep the error banner */ }
+        } finally {
+          setSending(false)
+        }
+      }
+
+      async function cancel() {
+        try {
+          await api.action('sessionCancel', { project: project.id })
+          await refresh()
+        } catch (err) {
+          showToast(String(err && err.message ? err.message : err))
+        }
+      }
+
+      async function newSession() {
+        try {
+          const payload = await api.action('sessionNew', { project: project.id })
+          setView({ sessionId: payload.sessionId, phase: 'idle', model: null, rows: [] })
+          showToast(t('dock.newDone'))
+          await refresh()
+        } catch (err) {
+          showToast(String(err && err.message ? err.message : err))
+        }
+      }
+
+      function openNative() {
+        const sessionId = view && view.sessionId
+        const sessions = ctx && ctx.sessions
+        if (!sessionId || !sessions || typeof sessions.open !== 'function') {
+          showToast(t('dock.nativeUnavailable'))
+          return
+        }
+        try {
+          sessions.open(sessionId)
+        } catch {
+          showToast(t('dock.nativeUnavailable'))
+        }
+      }
+
+      const phase = view ? view.phase : 'idle'
+      const rows = view ? view.rows : []
+      const phaseText = phase === 'running' ? t('dock.running') : phase === 'approval' ? t('dock.approval') : t('dock.idle')
+
+      return h('aside', { className: 'nx-dock', 'aria-label': t('dock.open') },
+        h('header', { className: 'nx-dock-head' },
+          h('h2', null, project.name),
+          h('span', { className: 'nx-dock-phase is-' + phase, title: phaseText }, h('i'), phaseText),
+          view && view.model ? h('span', { className: 'nx-dock-model', title: view.model }, view.model) : null,
+          h('span', { style: { flex: 1 } }),
+          phase === 'running' ? h('button', {
+            type: 'button',
+            className: 'nx-icon-btn',
+            title: t('dock.cancel'),
+            'aria-label': t('dock.cancel'),
+            onClick: () => { void cancel() },
+          }, h(IconStop, { size: 13 })) : null,
+          h('button', {
+            type: 'button',
+            className: 'nx-icon-btn',
+            title: t('dock.new'),
+            'aria-label': t('dock.new'),
+            onClick: () => { void newSession() },
+          }, h(IconPlus, { size: 15 })),
+          h('button', {
+            type: 'button',
+            className: 'nx-icon-btn',
+            title: t('dock.openNative'),
+            'aria-label': t('dock.openNative'),
+            onClick: openNative,
+          }, h(IconExternal, { size: 14 })),
+          h('button', {
+            type: 'button',
+            className: 'nx-icon-btn',
+            title: t('dock.close'),
+            'aria-label': t('dock.close'),
+            onClick: onClose,
+          }, h(IconChevron, { size: 14 }))),
+        h('div', { className: 'nx-dock-scroll', ref: scrollerRef, 'aria-live': 'polite' },
+          error && !view ? h('div', { className: 'nx-dock-error' },
+            h('div', null, t('dock.unavailable')),
+            h('div', { className: 'nx-dock-error-detail' }, error),
+            h('button', { type: 'button', className: 'nx-btn', onClick: () => { void refresh() } }, t('action.retry')))
+          : error ? h('div', { className: 'nx-dock-notice' }, error) : null,
+          view && phase === 'gone' ? h('div', { className: 'nx-dock-error' },
+            h('div', null, t('dock.gone')),
+            h('button', { type: 'button', className: 'nx-btn', onClick: () => { void newSession() } }, t('dock.new'))) : null,
+          rows.length === 0 && !error && phase !== 'gone' ? h('div', { className: 'nx-dock-intro' },
+            h('h3', null, t('dock.empty')),
+            h('p', null, t('dock.emptyHint'))) : null,
+          rows.map(row => h(DockRow, { key: row.kind + ':' + row.seq, row, t, onHandle: openNative })),
+          phase === 'running' ? h('div', { className: 'nx-dock-thinking' }, h('span', { className: 'nx-spinner' }), t('dock.thinking')) : null),
+        currentFile ? h('div', { className: 'nx-dock-quote' },
+          h('button', {
+            type: 'button',
+            className: 'nx-dock-quote-btn' + (quoteOn ? ' is-on' : ''),
+            title: quoteOn ? t('dock.unquote') : t('dock.quote'),
+            onClick: () => setQuoteOn(value => !value),
+          },
+            h(IconPage, { size: 12 }),
+            h('span', null, baseName(currentFile)),
+            quoteOn ? h(IconCheck, { size: 11 }) : null)) : null,
+        h('form', {
+          className: 'nx-dock-composer',
+          onSubmit: event => { event.preventDefault(); void send() },
+        },
+          h('textarea', {
+            ref: inputRef,
+            rows: 1,
+            value: text,
+            placeholder: t('dock.placeholder'),
+            'aria-label': t('dock.placeholder'),
+            onChange: event => setText(event.target.value),
+            onKeyDown: event => {
+              if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                event.preventDefault()
+                void send()
+              }
+            },
+          }),
+          h('button', {
+            type: 'submit',
+            className: 'nx-dock-send',
+            disabled: !text.trim() || sending,
+            'aria-label': t('dock.send'),
+            title: t('dock.send'),
+          }, h(IconChat, { size: 15 }))),
+        toast ? h('div', { className: 'nx-toast', role: 'status' }, toast.text) : null)
+    }
+
+    // ===== workbench root =====
+    function Workbench({ t, ctx }) {
+      const [projects, setProjects] = useState([])
+      const [dataDir, setDataDir] = useState('')
+      const [loaded, setLoaded] = useState(false)
+      const [activeId, setActiveId] = useState(() => readStorage(LS.project, 'notes'))
+      const [dockOpen, setDockOpen] = useState(() => readStorage(LS.dock, 'open') !== 'closed')
+      const [dialog, setDialog] = useState(null)
+      const [currentFile, setCurrentFile] = useState(null)
+      const [toast, setToast] = useState(null)
+      const narrow = useIsNarrow()
+
+      function showToast(message) { setToast({ id: Date.now(), text: message }) }
+      useEffect(() => {
+        if (!toast) return undefined
+        const timer = setTimeout(() => setToast(null), 4200)
+        return () => clearTimeout(timer)
+      }, [toast])
+
+      useEffect(() => {
+        let cancelled = false
+        api.state().then(payload => {
+          if (cancelled) return
+          setProjects(payload.projects || [])
+          setDataDir(payload.dataDir || '')
+          setLoaded(true)
+        }, () => {
+          if (!cancelled) setLoaded(true)
+        })
+        return () => { cancelled = true }
+      }, [])
+
+      useEffect(() => { writeStorage(LS.project, activeId) }, [activeId])
+      useEffect(() => { writeStorage(LS.dock, dockOpen ? 'open' : 'closed') }, [dockOpen])
+      useEffect(() => { if (narrow) setDockOpen(false) }, [narrow])
+      useEffect(() => {
+        if (loaded && activeId !== 'notes' && !projects.some(item => item.id === activeId)) {
+          setActiveId('notes')
+        }
+      }, [loaded, projects, activeId])
+      useEffect(() => { setCurrentFile(null) }, [activeId])
+
+      const activeProject = activeId === 'notes'
+        ? (dataDir ? { id: 'notes', name: t('app.name'), path: dataDir } : null)
+        : (projects.find(item => item.id === activeId) || null)
+
+      const switcher = h(ProjectSwitcher, {
+        t, projects, activeId,
+        onSwitch: id => setActiveId(id),
+        onAdd: () => setDialog({ kind: 'add' }),
+        onManage: () => setDialog({ kind: 'manage' }),
+      })
+
+      async function addProject(name, path) {
+        const payload = await api.action('addProject', { name, path })
+        setProjects(payload.projects)
+        setActiveId(payload.project.id)
+        setDialog(null)
+        showToast(t('project.added'))
+      }
+
+      async function renameProject(id, name) {
+        const payload = await api.action('renameProject', { id, name })
+        setProjects(payload.projects)
+      }
+
+      async function removeProject(id) {
+        const payload = await api.action('removeProject', { id })
+        setProjects(payload.projects)
+        if (activeId === id) setActiveId('notes')
+        showToast(t('project.removed'))
+      }
+
+      async function reorderProjects(ids) {
+        const payload = await api.action('reorderProjects', { ids })
+        setProjects(payload.projects)
+      }
+
+      return h('div', { className: 'nx-root nx-workbench-root' },
+        h('style', null, CSS),
+        h('div', { className: 'nx-workbench' },
+          h('div', { className: 'nx-workbench-main' },
+            activeId === 'notes'
+              ? h(NotesPage, { t, switcher })
+              : activeProject
+                ? h(ProjectView, { key: activeProject.id, t, ctx, project: activeProject, switcher, onActiveFile: setCurrentFile })
+                : h('div', { className: 'nx-center' }, h('div', { className: 'nx-spinner' }))),
+          dockOpen && activeProject ? h(SessionDock, {
+            t, ctx,
+            project: activeProject,
+            currentFile,
+            onClose: () => setDockOpen(false),
+          }) : null),
+        !dockOpen ? h('button', {
+          type: 'button',
+          className: 'nx-btn nx-dock-open',
+          onClick: () => setDockOpen(true),
+        }, h(IconChat, { size: 14 }), t('dock.open')) : null,
+        dialog && (dialog.kind === 'add' || dialog.kind === 'edit') ? h(ProjectFormDialog, {
+          t, ctx,
+          project: dialog.kind === 'edit' ? dialog.project : null,
+          onSubmit: dialog.kind === 'edit'
+            ? async name => { await renameProject(dialog.project.id, name); setDialog(null) }
+            : addProject,
+          onClose: () => setDialog(null),
+        }) : null,
+        dialog && dialog.kind === 'manage' ? h(ProjectManageDialog, {
+          t, projects,
+          onRename: renameProject,
+          onRemove: removeProject,
+          onReorder: reorderProjects,
+          onClose: () => setDialog(null),
         }) : null,
         toast ? h('div', { className: 'nx-toast', role: 'status' }, toast.text) : null)
     }
@@ -3200,6 +4885,121 @@ window.__ModuleLoader__.load({
   .nx-crumb-folder,.nx-crumb-sep{display:none}
   .nx-meta{font-size:10.5px}
 }
+
+/* ===== workbench layout ===== */
+.nx-workbench{display:flex;flex:1 1 auto;min-width:0;min-height:0}
+.nx-workbench-main{flex:1;min-width:0;min-height:0;display:flex;position:relative}
+.nx-workbench-main > .nx-root{flex:1;min-width:0}
+.nx-workbench-root{flex-direction:column}
+/* ===== project switcher ===== */
+.nx-switcher{appearance:none;display:flex;align-items:center;gap:6px;min-width:0;flex:1;height:28px;padding:0 8px;border:.5px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.nx-switcher:hover{background:var(--dsw-alias-interactive-bg-hover)}
+.nx-switcher:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}
+.nx-switcher-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.nx-switcher-chevron{flex:none;display:inline-flex;color:var(--dsw-alias-label-tertiary);transform:rotate(90deg)}
+/* ===== project dialogs ===== */
+.nx-form{display:flex;flex-direction:column;gap:12px}
+.nx-field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--dsw-alias-label-secondary)}
+.nx-field input{height:32px;padding:0 10px;border:.5px solid var(--dsw-alias-border-l2);border-radius:7px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:12.5px;outline:none}
+.nx-field input:focus{border-color:var(--dsw-alias-brand-primary)}
+.nx-field-code{padding:6px 10px;border:.5px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-layer-2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--dsw-alias-label-secondary);overflow-wrap:anywhere}
+.nx-pathrow{display:flex;gap:6px}
+.nx-pathrow input{flex:1;min-width:0}
+.nx-form-error{margin:0;font-size:12px;color:var(--dsw-alias-state-error-primary);overflow-wrap:anywhere}
+.nx-dialog.nx-browser,.nx-dialog.nx-manage{width:min(520px,calc(100vw - 32px))}
+.nx-backdrop.is-top{z-index:85}
+.nx-browser-crumbs{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin-bottom:8px}
+.nx-crumb-btn{appearance:none;padding:3px 7px;border:none;border-radius:5px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;cursor:pointer;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-crumb-btn:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
+.nx-browser-path-btn{padding:3px 9px;font-size:11px}
+.nx-browser-pathrow{display:flex;gap:6px;margin-bottom:8px}
+.nx-browser-pathrow input{flex:1;min-width:0;height:30px;padding:0 10px;border:.5px solid var(--dsw-alias-border-l2);border-radius:7px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px;outline:none}
+.nx-browser-list{height:min(320px,44vh);overflow-y:auto;border:.5px solid var(--dsw-alias-border-l1);border-radius:8px;padding:4px;background:var(--dsw-alias-bg-base)}
+.nx-browser-row{width:100%;border:none;background:transparent;font:inherit;text-align:left}
+.nx-browser-note{margin:6px 0 0;font-size:11px;color:var(--dsw-alias-label-tertiary)}
+.nx-browser-foot{display:flex;align-items:center;gap:8px;margin-top:12px}
+.nx-browser-hidden{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--dsw-alias-label-secondary);cursor:pointer}
+.nx-browser-hidden input{accent-color:var(--dsw-alias-brand-primary)}
+.nx-manage-list{display:flex;flex-direction:column;gap:4px;max-height:min(360px,50vh);overflow-y:auto;margin-bottom:14px}
+.nx-manage-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border:.5px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-base)}
+.nx-manage-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nx-manage-main strong{font-size:12.5px;color:var(--dsw-alias-label-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-manage-main small{font-size:10.5px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-manage-actions{flex:none;display:flex;gap:2px}
+.nx-icon-btn.is-danger:hover{background:var(--dsw-alias-interactive-bg-hover-danger);color:var(--dsw-alias-state-error-primary)}
+.nx-icon-btn:disabled{opacity:.35;cursor:default}
+/* ===== project file tree extras ===== */
+.nx-dirty-dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--dsw-alias-state-warn-primary)}
+.nx-foot-path{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px}
+.nx-create-row{cursor:default}
+/* ===== code pane ===== */
+.nx-codepane{flex:1;min-width:0;min-height:0;overflow:hidden;display:flex}
+.nx-codepane .cm-editor{flex:1;min-width:0}
+.nx-codepane .cm-scroller{scrollbar-gutter:stable}
+.nx-codepane .cm-scroller::-webkit-scrollbar{width:10px;height:10px}
+.nx-codepane .cm-scroller::-webkit-scrollbar-thumb{background:var(--dsw-alias-scrollbar-bg-l2);border-radius:5px;border:2px solid transparent;background-clip:content-box}
+.nx-codepane .cm-scroller::-webkit-scrollbar-thumb:hover{background:var(--dsw-alias-scrollbar-hover-l2);background-clip:content-box}
+.nx-codepane .cm-scroller::-webkit-scrollbar-track{background:transparent}
+/* ===== session dock ===== */
+.nx-dock{width:360px;flex:none;min-height:0;display:flex;flex-direction:column;background:var(--dsw-alias-bg-layer-1);border-left:.5px solid var(--dsw-alias-border-l1);padding-top:calc(8px + var(--dsh-frame-top-clearance,0px))}
+.nx-dock-head{flex:none;display:flex;align-items:center;gap:7px;padding:10px 12px;border-bottom:.5px solid var(--dsw-alias-border-l1)}
+.nx-dock-head h2{margin:0;font-size:13px;font-weight:650;color:var(--dsw-alias-label-primary);max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-dock-phase{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--dsw-alias-label-tertiary);white-space:nowrap}
+.nx-dock-phase i{width:6px;height:6px;border-radius:50%;background:var(--dsw-alias-state-success-primary)}
+.nx-dock-phase.is-running i{background:var(--dsw-alias-brand-primary);animation:nx-pulse 1s ease-in-out infinite}
+.nx-dock-phase.is-approval i{background:var(--dsw-alias-state-warn-primary)}
+.nx-dock-phase.is-gone i{background:var(--dsw-alias-state-error-primary)}
+.nx-dock-model{max-width:96px;font-size:10px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.nx-dock-scroll{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;scrollbar-gutter:stable}
+.nx-dock-intro{padding:16px 6px;color:var(--dsw-alias-label-tertiary)}
+.nx-dock-intro h3{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--dsw-alias-label-secondary);line-height:1.5}
+.nx-dock-intro p{margin:0;font-size:11.5px;line-height:1.6}
+.nx-dock-msg{font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
+.nx-dock-msg.is-user{align-self:flex-end;max-width:92%;padding:7px 11px;border-radius:10px 10px 3px 10px;background:var(--dsw-alias-interactive-bg-hover-accent);color:var(--dsw-alias-label-primary);white-space:pre-wrap}
+.nx-dock-msg.is-bot{align-self:stretch;max-width:100%;color:var(--dsw-alias-label-primary)}
+.nx-dock-markdown{padding:0;max-width:none;font-size:12.5px;line-height:1.65}
+.nx-dock-markdown h1{font-size:16px}
+.nx-dock-markdown h2{font-size:14.5px}
+.nx-dock-markdown h3{font-size:13px}
+.nx-dock-markdown pre{font-size:11.5px}
+.nx-dock-tool{border:.5px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-base);font-size:11px}
+.nx-dock-tool summary{display:flex;align-items:center;gap:7px;padding:5px 9px;cursor:pointer;list-style:none;color:var(--dsw-alias-label-secondary)}
+.nx-dock-tool summary::-webkit-details-marker{display:none}
+.nx-dock-tool-name{flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;color:var(--dsw-alias-label-primary)}
+.nx-dock-tool-summary{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--dsw-alias-label-tertiary)}
+.nx-dock-tool-state{flex:none;font-size:10px;color:var(--dsw-alias-label-tertiary)}
+.nx-dock-tool.is-failed .nx-dock-tool-state{color:var(--dsw-alias-state-error-primary)}
+.nx-dock-tool-pre{margin:0;padding:7px 9px;border-top:.5px solid var(--dsw-alias-border-l1);overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.55;color:var(--dsw-alias-label-secondary);white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow-y:auto}
+.nx-dock-error{display:flex;flex-direction:column;gap:6px;padding:9px 11px;border:.5px solid color-mix(in srgb,var(--dsw-alias-state-error-primary) 45%,transparent);border-radius:8px;background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 8%,var(--dsw-alias-bg-layer-1));color:var(--dsw-alias-state-error-primary);font-size:11.5px;line-height:1.55;overflow-wrap:anywhere}
+.nx-dock-error-detail{color:var(--dsw-alias-label-tertiary);font-size:10.5px}
+.nx-dock-error .nx-btn{align-self:flex-start;padding:3px 9px;font-size:11px}
+.nx-dock-notice{padding:5px 9px;border-radius:6px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-tertiary);font-size:11px;text-align:center}
+.nx-dock-approval{display:flex;flex-direction:column;gap:7px;padding:9px 11px;border:.5px solid color-mix(in srgb,var(--dsw-alias-state-warn-primary) 45%,transparent);border-radius:8px;background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 8%,var(--dsw-alias-bg-layer-1));color:var(--dsw-alias-label-secondary);font-size:11.5px;line-height:1.55}
+.nx-dock-approval strong{color:var(--dsw-alias-label-primary)}
+.nx-dock-approval .nx-btn{align-self:flex-start;padding:3px 9px;font-size:11px}
+.nx-dock-thinking{display:flex;align-items:center;gap:8px;color:var(--dsw-alias-label-tertiary);font-size:11.5px;padding:2px 4px}
+.nx-dock-thinking .nx-spinner{width:13px;height:13px}
+.nx-dock-quote{flex:none;padding:6px 12px 0}
+.nx-dock-quote-btn{appearance:none;display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:3px 9px;border:.5px solid var(--dsw-alias-border-l1);border-radius:999px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-tertiary);font:inherit;font-size:10.5px;cursor:pointer}
+.nx-dock-quote-btn span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-dock-quote-btn.is-on{border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-brand-primary);background:var(--dsw-alias-interactive-bg-hover-accent)}
+.nx-dock-composer{flex:none;display:flex;align-items:flex-end;gap:7px;padding:9px 12px 12px}
+.nx-dock-composer textarea{flex:1;min-width:0;max-height:140px;padding:8px 11px;border:.5px solid var(--dsw-alias-border-l2);border-radius:9px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:12.5px;line-height:1.55;resize:none;outline:none}
+.nx-dock-composer textarea:focus{border-color:var(--dsw-alias-brand-primary)}
+.nx-dock-send{appearance:none;flex:none;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:8px;background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-inverted);cursor:pointer}
+.nx-dock-send:hover{background:var(--dsw-alias-button-primary-hover)}
+.nx-dock-send:disabled{opacity:.45;cursor:default}
+.nx-dock-open{position:absolute;right:16px;bottom:16px;z-index:24;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.nx-dock-scroll::-webkit-scrollbar{width:10px}
+.nx-dock-scroll::-webkit-scrollbar-thumb{background:var(--dsw-alias-scrollbar-bg-l2);border-radius:5px;border:2px solid transparent;background-clip:content-box}
+.nx-dock-scroll::-webkit-scrollbar-thumb:hover{background:var(--dsw-alias-scrollbar-hover-l2);background-clip:content-box}
+.nx-dock-scroll::-webkit-scrollbar-track{background:transparent}
+@media (max-width:1100px){
+  .nx-dock{width:320px}
+}
+@media (max-width:760px){
+  .nx-dock{position:absolute;right:0;top:0;bottom:0;z-index:33;width:min(360px,94vw);box-shadow:0 0 32px rgba(0,0,0,.24)}
+}
 `
 
     return {
@@ -3211,8 +5011,8 @@ window.__ModuleLoader__.load({
           name: 'main',
           key: PANEL_ID,
           locale: NS,
-          inject: () => ({ t }),
-        }, NotesPage))
+          inject: () => ({ t, ctx }),
+        }, Workbench))
         ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
           name: 'sidebar.panellist',
           id: PANEL_ID,

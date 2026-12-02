@@ -62,8 +62,8 @@ test('client registers the notes panel under yfinance', () => {
       inject(owner, callback) {
         callback()
       },
-      register(options) {
-        registrations.push(options)
+      register(options, component) {
+        registrations.push({ ...options, component })
         return () => {}
       },
     },
@@ -75,6 +75,11 @@ test('client registers the notes panel under yfinance', () => {
   const sidebar = registrations.find(item => item.name === 'sidebar.panellist')
   assert.ok(main)
   assert.equal(main.key, 'notes')
+  assert.equal(typeof main.component, 'function')
+  assert.equal(main.component.name, 'Workbench')
+  const injected = main.inject()
+  assert.equal(typeof injected.t, 'function')
+  assert.ok('ctx' in injected)
   assert.ok(sidebar)
   assert.equal(sidebar.id, 'notes')
   assert.equal(sidebar.order, 31)
@@ -84,4 +89,7 @@ test('client registers the notes panel under yfinance', () => {
   assert.equal(dictionaries.dshNotes.zh['app.name'], 'Notes')
   assert.equal(dictionaries.dshNotes.zh['action.collapseSidebar'], '收起目录')
   assert.equal(dictionaries.dshNotes.zh['editor.block'], '就地编辑')
+  assert.equal(dictionaries.dshNotes.zh['project.add'], '添加项目')
+  assert.equal(dictionaries.dshNotes.en['dock.open'], 'Session')
+  assert.equal(dictionaries.dshNotes.zh['file.external'], '文件已被外部修改')
 })

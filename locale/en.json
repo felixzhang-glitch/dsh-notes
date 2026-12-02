@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Notes",
-    "description": "Notion-like scratch notes with a custom folder tree, Markdown editing and live preview, autosaved on this machine.",
+    "description": "Notion-like notes plus a local project workbench: multi-project file tree, highlighted code editing, and a DSH session dock, all stored on this machine.",
     "detail": "docs/DETAIL.md"
   }
 }

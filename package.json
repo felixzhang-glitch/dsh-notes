@@ -1,9 +1,9 @@
 {
   "name": "dsh-notes",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
-  "description": "Notion 风格的临时 Markdown 笔记：自定义目录、源码/富文本/预览三视图、懒加载富文本编辑、自动保存与备份，数据保存在本机。",
+  "description": "Notion 风格笔记 + 本地项目工作台：多项目文件树、代码高亮编辑、右侧 DSH 会话坞，数据保存在本机。",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -19,7 +19,8 @@
     "docs",
     "icon.svg",
     "README.md",
-    "client.editor.js"
+    "client.editor.js",
+    "client.code.js"
   ],
   "dsh": {
     "bundle": {
@@ -31,11 +32,33 @@
       "inject": [
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-sidebar"
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-runtime"
       ]
     }
   },
   "devDependencies": {
+    "@codemirror/commands": "^6.8.1",
+    "@codemirror/lang-cpp": "^6.0.3",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-go": "^6.0.1",
+    "@codemirror/lang-html": "^6.4.11",
+    "@codemirror/lang-java": "^6.0.2",
+    "@codemirror/lang-javascript": "^6.2.4",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-markdown": "^6.3.4",
+    "@codemirror/lang-php": "^6.0.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/lang-rust": "^6.0.2",
+    "@codemirror/lang-sql": "^6.9.0",
+    "@codemirror/lang-xml": "^6.1.0",
+    "@codemirror/lang-yaml": "^6.1.0",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/legacy-modes": "^6.5.3",
+    "@codemirror/search": "^6.6.0",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.38.0",
+    "@lezer/highlight": "^1.2.1",
     "@tiptap/core": "3.35.1",
     "@tiptap/extension-blockquote": "3.35.1",
     "@tiptap/extension-code-block": "3.35.1",
@@ -51,12 +74,15 @@
     "@tiptap/starter-kit": "3.35.1",
     "esbuild": "0.25.12",
     "jsdom": "26.1.0",
-    "marked": "17.0.1"
+    "marked": "17.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "scripts": {
-    "build": "node scripts/build-editor.mjs",
+    "build": "node scripts/build-editor.mjs && node scripts/build-code.mjs",
+    "build:code": "node scripts/build-code.mjs",
     "test": "node --test test/*.test.mjs",
     "test:editor": "node --test test/editor/*.test.mjs",
-    "check": "node --check index.js && node --check client.js && node --check client.editor.js"
+    "check": "node --check index.js && node --check client.js && node --check client.editor.js && node --check client.code.js && node --check lib/projects.js && node --check lib/session-dock.js"
   }
 }
