@@ -64,6 +64,7 @@ test('tree lists levels lazily and hides .git/node_modules', async () => {
   try {
     await fs.mkdir(path.join(projectDir, '.git'), { recursive: true })
     await fs.mkdir(path.join(projectDir, 'node_modules'), { recursive: true })
+    await fs.writeFile(path.join(projectDir, '.DS_Store'), Buffer.from([0, 1, 2]))
     const { project } = await store.addProject({ path: projectDir })
     const top = await store.tree({ project: project.id })
     const names = top.entries.map(entry => entry.name)
