@@ -4651,7 +4651,7 @@ window.__ModuleLoader__.load({
 
     // ===== styles =====
     const CSS = `
-.nx-root{position:relative;display:flex;height:100%;min-height:0;overflow:hidden;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:var(--dsw-font-xs-13)}
+.nx-root{position:relative;display:flex;height:100%;min-height:0;overflow:hidden;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:13px/1.5 var(--dsw-font-family)}
 .nx-root *{box-sizing:border-box}
 .nx-shell{display:flex;flex:1 1 auto;min-width:0;min-height:0;padding-top:calc(8px + var(--dsh-frame-top-clearance,0px))}
 .nx-side{width:262px;flex:none;min-height:0;display:flex;flex-direction:column;background:var(--dsw-alias-bg-layer-1);border-right:.5px solid var(--dsw-alias-border-l1)}
@@ -4670,7 +4670,7 @@ window.__ModuleLoader__.load({
 .nx-search input{flex:1;min-width:0;border:none;outline:none;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:12.5px}
 .nx-search input::placeholder{color:var(--dsw-alias-label-tertiary)}
 .nx-search input::-webkit-search-cancel-button{display:none}
-.nx-search kbd{flex:none;font:var(--dsw-font-xxxs-11);color:var(--dsw-alias-label-tertiary);border:.5px solid var(--dsw-alias-border-l1);border-radius:4px;padding:1px 4px;background:var(--dsw-alias-bg-layer-1)}
+.nx-search kbd{flex:none;font:11px/1.4 var(--dsw-font-family);color:var(--dsw-alias-label-tertiary);border:.5px solid var(--dsw-alias-border-l1);border-radius:4px;padding:1px 4px;background:var(--dsw-alias-bg-layer-1)}
 .nx-newrow{flex:none;display:flex;align-items:center;gap:4px;margin:0 10px 6px}
 .nx-newpage{appearance:none;flex:1;min-width:0;height:30px;display:flex;align-items:center;gap:7px;padding:0 8px;border:none;border-radius:6px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12.5px;cursor:pointer}
 .nx-newpage:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
@@ -4797,17 +4797,17 @@ window.__ModuleLoader__.load({
 .nx-btn.is-primary:hover{background:var(--dsw-alias-button-primary-hover)}
 .nx-btn.is-danger{border-color:transparent;background:var(--dsw-alias-state-error-primary);color:var(--dsw-alias-label-primary-inverted)}
 .nx-backdrop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--dsw-alias-bg-mask-1)}
-.nx-dialog{width:min(410px,calc(100vw - 32px));padding:18px;border:.5px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-elevated);box-shadow:0 18px 48px rgba(0,0,0,.24)}
+.nx-dialog{width:min(410px,calc(100vw - 32px));padding:18px;border:.5px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-overlay);box-shadow:0 18px 48px rgba(0,0,0,.24)}
 .nx-dialog-title{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--dsw-alias-label-primary)}
 .nx-dialog-body{margin:0 0 18px;font-size:12.5px;line-height:1.65;color:var(--dsw-alias-label-secondary);overflow-wrap:anywhere}
 .nx-dialog-actions{display:flex;justify-content:flex-end;gap:8px}
-.nx-menu{position:fixed;z-index:90;padding:4px;border:.5px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-elevated);box-shadow:0 12px 32px rgba(0,0,0,.20)}
+.nx-menu{position:fixed;z-index:90;padding:4px;border:.5px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-overlay);box-shadow:0 12px 32px rgba(0,0,0,.20)}
 .nx-menu-item{appearance:none;display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border:none;border-radius:5px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:12.5px;text-align:left;cursor:pointer;white-space:nowrap}
 .nx-menu-item:hover{background:var(--dsw-alias-interactive-bg-hover)}
 .nx-menu-item.is-danger{color:var(--dsw-alias-state-error-primary)}
 .nx-menu-item.is-danger:hover{background:var(--dsw-alias-interactive-bg-hover-danger)}
 .nx-menu-sep{height:1px;margin:4px 6px;background:var(--dsw-alias-border-l1)}
-.nx-toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translateX(-50%);max-width:min(540px,90vw);padding:8px 14px;border:.5px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-elevated);color:var(--dsw-alias-label-primary);font-size:12px;line-height:1.5;box-shadow:0 12px 32px rgba(0,0,0,.20);overflow-wrap:anywhere}
+.nx-toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translateX(-50%);max-width:min(540px,90vw);padding:8px 14px;border:.5px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-overlay);color:var(--dsw-alias-label-primary);font-size:12px;line-height:1.5;box-shadow:0 12px 32px rgba(0,0,0,.20);overflow-wrap:anywhere}
 .nx-scrim{display:none}
 .nx-markdown{padding:16px var(--nx-pad) 90px;max-width:860px;margin:0 auto;font-size:14px;line-height:1.72;color:var(--dsw-alias-label-primary);overflow-wrap:break-word}
 .nx-markdown > :first-child{margin-top:0}
@@ -4862,7 +4862,7 @@ window.__ModuleLoader__.load({
 .nx-markdown img{max-width:100%;border-radius:8px;vertical-align:middle}
 .nx-markdown del{color:var(--dsw-alias-label-tertiary)}
 .nx-md-empty{color:var(--dsw-alias-label-tertiary)}
-.nx-markdown ::selection{background:var(--dsw-alias-bg-document-selection)}
+.nx-markdown ::selection{background:color-mix(in srgb, var(--dsw-alias-brand-primary) 24%, transparent)}
 .nx-tree-scroll::-webkit-scrollbar,.nx-previewpane::-webkit-scrollbar,.nx-outline::-webkit-scrollbar,.nx-editor::-webkit-scrollbar,.nx-rich::-webkit-scrollbar{width:10px;height:10px}
 .nx-tree-scroll::-webkit-scrollbar-thumb,.nx-previewpane::-webkit-scrollbar-thumb,.nx-outline::-webkit-scrollbar-thumb,.nx-editor::-webkit-scrollbar-thumb,.nx-rich::-webkit-scrollbar-thumb{background:var(--dsw-alias-scrollbar-bg-l2);border-radius:5px;border:2px solid transparent;background-clip:content-box}
 .nx-tree-scroll::-webkit-scrollbar-thumb:hover,.nx-previewpane::-webkit-scrollbar-thumb:hover,.nx-outline::-webkit-scrollbar-thumb:hover,.nx-editor::-webkit-scrollbar-thumb:hover,.nx-rich::-webkit-scrollbar-thumb:hover{background:var(--dsw-alias-scrollbar-hover-l2);background-clip:content-box}

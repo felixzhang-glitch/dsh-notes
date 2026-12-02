@@ -107,8 +107,8 @@ const theme = EditorView.theme({
   },
   '.cm-activeLine': { backgroundColor: 'color-mix(in srgb, var(--dsw-alias-interactive-bg-hover) 55%, transparent)' },
   '.cm-activeLineGutter': { backgroundColor: 'transparent', color: 'var(--dsw-alias-label-secondary)' },
-  '.cm-selectionBackground': { backgroundColor: 'var(--dsw-alias-bg-document-selection) !important' },
-  '&.cm-focused .cm-selectionBackground': { backgroundColor: 'var(--dsw-alias-bg-document-selection) !important' },
+  '.cm-selectionBackground': { backgroundColor: 'color-mix(in srgb, var(--dsw-alias-brand-primary) 24%, transparent) !important' },
+  '&.cm-focused .cm-selectionBackground': { backgroundColor: 'color-mix(in srgb, var(--dsw-alias-brand-primary) 24%, transparent) !important' },
   '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--dsw-alias-label-primary)' },
   '.cm-foldPlaceholder': {
     backgroundColor: 'var(--dsw-alias-bg-layer-2)',
@@ -116,7 +116,7 @@ const theme = EditorView.theme({
     color: 'var(--dsw-alias-label-tertiary)',
   },
   '.cm-tooltip': {
-    backgroundColor: 'var(--dsw-alias-bg-elevated)',
+    backgroundColor: 'var(--dsw-alias-bg-overlay)',
     border: '.5px solid var(--dsw-alias-border-l1)',
     color: 'var(--dsw-alias-label-primary)',
   },
