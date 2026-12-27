@@ -10,6 +10,7 @@ import { TaskList } from '@tiptap/extension-task-list'
 import { TaskItem } from '@tiptap/extension-task-item'
 import { Placeholder } from '@tiptap/extension-placeholder'
 import { escapeBlockStarts, fenceFor } from './markdown.js'
+import { createCodeBlockNodeView, DEFAULT_CODE_BLOCK_LABELS } from './code-block.js'
 
 const EMPTY_PARAGRAPH_MARKDOWN = '&nbsp;'
 
@@ -54,6 +55,13 @@ const BlockquoteWithEmpty = Blockquote.extend({
 })
 
 const CodeBlockWithFence = CodeBlock.extend({
+  addOptions() {
+    return { ...(this.parent?.() ?? {}), labels: { ...DEFAULT_CODE_BLOCK_LABELS } }
+  },
+  addNodeView() {
+    const labels = { ...DEFAULT_CODE_BLOCK_LABELS, ...(this.options?.labels || {}) }
+    return ({ node }) => createCodeBlockNodeView({ node, labels })
+  },
   renderMarkdown(node, h) {
     if (!node) return ''
     const language = node.attrs?.language || ''
@@ -68,7 +76,7 @@ const CodeBlockWithFence = CodeBlock.extend({
  * The editor extension set. The Markdown extension is only needed on a real
  * editor; the inspection manager builds the same schema without it.
  */
-export function buildExtensions({ placeholder = '', markdownExtension = true } = {}) {
+export function buildExtensions({ placeholder = '', markdownExtension = true, codeLabels = null } = {}) {
   const extensions = [
     StarterKit.configure({
       paragraph: false,
@@ -87,7 +95,7 @@ export function buildExtensions({ placeholder = '', markdownExtension = true } =
     ParagraphWithEscapes,
     HeadingWithSafeOutput,
     BlockquoteWithEmpty,
-    CodeBlockWithFence,
+    codeLabels ? CodeBlockWithFence.configure({ labels: codeLabels }) : CodeBlockWithFence,
     Image.configure({ inline: false, allowBase64: false }),
     TableKit.configure({ table: { resizable: false } }),
     TaskList,

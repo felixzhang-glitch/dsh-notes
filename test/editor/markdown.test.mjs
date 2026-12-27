@@ -84,3 +84,47 @@ test('canonical docs keep Markdown-relevant marks and attrs', () => {
   assert.deepEqual(canonical.content[0].content[0].marks, [{ type: 'link', href: 'https://a' }])
   assert.equal(canonical.content[1].attrs.level, 2)
 })
+
+test('empty list markers are dropped from serialized Markdown', () => {
+  assert.equal(sanitizeMarkdown('- a\n-\n- b'), '- a\n- b')
+  assert.equal(sanitizeMarkdown('1. a\n2.'), '1. a')
+  assert.equal(sanitizeMarkdown('- [x] a\n- [ ]'), '- [x] a')
+  assert.equal(sanitizeMarkdown('-\n1.\n- [ ]'), '')
+  assert.equal(sanitizeMarkdown('- a\n  - &nbsp;'), '- a')
+  assert.equal(sanitizeMarkdown('- [ ] &nbsp;'), '')
+  assert.equal(sanitizeMarkdown('```\n-\n1.\n- [ ]\n```'), '```\n-\n1.\n- [ ]\n```')
+  assert.equal(sanitizeMarkdown('> a\n>\n> b'), '> a\n>\n> b')
+})
+
+test('empty containers do not count as a document difference', () => {
+  const paragraph = { type: 'paragraph' }
+  const item = { type: 'listItem', content: [paragraph] }
+  const task = { type: 'taskItem', attrs: { checked: false }, content: [paragraph] }
+  const cases = [
+    { type: 'doc', content: [{ type: 'blockquote', content: [paragraph] }] },
+    { type: 'doc', content: [{ type: 'orderedList', attrs: { start: 1 }, content: [item] }] },
+    { type: 'doc', content: [{ type: 'bulletList', content: [item] }] },
+    { type: 'doc', content: [{ type: 'taskList', content: [task] }] },
+    { type: 'doc', content: [{ type: 'blockquote' }] },
+  ]
+  for (const doc of cases) assert.deepEqual(canonicalDoc(doc), { type: 'doc' })
+
+  const tail = {
+    type: 'doc',
+    content: [{
+      type: 'orderedList',
+      attrs: { start: 1 },
+      content: [
+        { type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'a' }] }] },
+        item,
+      ],
+    }],
+  }
+  assert.deepEqual(canonicalDoc(tail), {
+    type: 'doc',
+    content: [{
+      type: 'orderedList',
+      content: [{ type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'a' }] }] }],
+    }],
+  })
+})

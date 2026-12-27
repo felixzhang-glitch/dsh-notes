@@ -34,12 +34,57 @@ export function fenceFor(text) {
   return '`'.repeat(Math.max(3, longest + 1))
 }
 
+/** A line that only carries an empty list marker or an empty task checkbox. */
+function isEmptyListItemLine(line) {
+  // Nested empty items are padded with a "&nbsp;" placeholder by the serializer.
+  if (/^[ \t]*[-*+][ \t]+\[[ xX]\][ \t]*(?:&nbsp;)?[ \t]*$/.test(line)) return true
+  return /^[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]*(?:&nbsp;)?[ \t]*$/.test(line)
+}
+
+/**
+ * Drop empty list markers from serialized Markdown.
+ *
+ * A bare ordered marker ("1.") reads back as a paragraph, and an empty task
+ * item ("- [ ]") reads back as a bullet with literal "[ ]" text, so an item the
+ * user has not typed into yet would block saving.
+ * Empty items carry no content, so the marker line goes away; a list that only
+ * consists of such items serializes to an empty string.
+ */
+export function stripEmptyListMarkers(markdown) {
+  const text = String(markdown == null ? '' : markdown)
+  if (!text) return text
+  const lines = text.split('\n')
+  const out = []
+  let fence = null
+  for (const line of lines) {
+    const fenceMatch = /^[ \t]*(`{3,}|~{3,})/.exec(line)
+    if (fenceMatch) {
+      const marker = fenceMatch[1][0]
+      if (fence === null) fence = marker
+      else if (fence === marker) fence = null
+      out.push(line)
+      continue
+    }
+    if (fence !== null) {
+      out.push(line)
+      continue
+    }
+    if (isEmptyListItemLine(line)) continue
+    out.push(line)
+  }
+  return out.join('\n')
+}
+
 /** Normalize the whole document without touching meaningful inner whitespace. */
 export function sanitizeMarkdown(markdown) {
-  return String(markdown == null ? '' : markdown)
+  const normalized = String(markdown == null ? '' : markdown)
     .replace(/\r\n?/g, '\n')
     .replace(/^\n+/, '')
     .replace(/[ \t]+$/, '')
+    .replace(/\n+$/, '')
+  if (!normalized) return ''
+  return stripEmptyListMarkers(normalized)
+    .replace(/^\n+/, '')
     .replace(/\n+$/, '')
 }
 
@@ -56,6 +101,19 @@ const MARK_ATTRS = {
 
 function clean(value) {
   return value === undefined || value === null || value === '' ? undefined : value
+}
+
+const LIST_TYPES = new Set(['bulletList', 'orderedList', 'taskList'])
+const LIST_ITEM_TYPES = new Set(['listItem', 'taskItem'])
+/** Blocks that a reader can see even when they hold no text. */
+const KEPT_EMPTY_TYPES = new Set(['image', 'horizontalRule', 'codeBlock'])
+
+/** Whether a canonical node still holds something worth writing to Markdown. */
+function hasVisibleContent(node) {
+  if (!node || typeof node !== 'object') return false
+  if (typeof node.text === 'string' && node.text.trim().length > 0) return true
+  if (KEPT_EMPTY_TYPES.has(node.type)) return true
+  return Array.isArray(node.content) ? node.content.some(hasVisibleContent) : false
 }
 
 /** Keep only the attributes that change Markdown meaning. */
@@ -95,17 +153,21 @@ export function canonicalDoc(node) {
       return String(left.href || '').localeCompare(String(right.href || ''))
     })
   }
-  if (Array.isArray(node.content)) {
-    const content = node.content.map(canonicalDoc)
-    if (node.type === 'doc') {
-      while (content.length) {
-        const last = content[content.length - 1]
-        if (last?.type === 'paragraph' && (!last.content || last.content.length === 0)) content.pop()
-        else break
-      }
+  const content = Array.isArray(node.content) ? node.content.map(canonicalDoc).filter(Boolean) : []
+  // Empty containers have no Markdown form: "1." reads back as a paragraph and
+  // "- [ ]" as a bullet with literal text, so they never survive the round-trip
+  // and must not count as a difference.
+  if (LIST_ITEM_TYPES.has(node.type) && !content.some(hasVisibleContent)) return null
+  if (LIST_TYPES.has(node.type) && content.length === 0) return null
+  if (node.type === 'blockquote' && !content.some(hasVisibleContent)) return null
+  if (node.type === 'doc') {
+    while (content.length) {
+      const last = content[content.length - 1]
+      if (last?.type === 'paragraph' && (!last.content || last.content.length === 0)) content.pop()
+      else break
     }
-    if (content.length) out.content = content
   }
+  if (content.length) out.content = content
   return out
 }
 

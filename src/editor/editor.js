@@ -24,6 +24,7 @@ function collectHeadings(editor) {
  * @param {string} options.markdown - initial Markdown source.
  * @param {boolean} [options.editable]
  * @param {string} [options.placeholder]
+ * @param {{ copy?: string, copied?: string }} [options.codeLabels] - copy button labels
  * @param {(markdown: string) => void} [options.onUpdate]
  * @param {(headings: { level: number, text: string, pos: number }[]) => void} [options.onHeadings]
  * @param {(detail: { markdown: string }) => void} [options.onSerializeError]
@@ -43,7 +44,7 @@ export function createRichEditor(options) {
   const editor = new Editor({
     element: host,
     editable: options.editable !== false,
-    extensions: buildExtensions({ placeholder: options.placeholder || '' }),
+    extensions: buildExtensions({ placeholder: options.placeholder || '', codeLabels: options.codeLabels || null }),
     content: initial,
     contentType: 'markdown',
     injectCSS: false,

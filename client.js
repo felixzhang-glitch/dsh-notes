@@ -3,9 +3,9 @@
  *
  * One main-area panel (`notes`) and its left-sidebar launcher, placed directly
  * below the yfinance board. Notion-like scratch notes: a user-ordered folder
- * tree, Markdown editing with a lazily loaded rich editor, in-place editing
- * of rendered blocks as a fallback, a collapsible page tree and outline,
- * autosave and export. Styling uses only --dsw-alias-* theme tokens.
+ * tree, Markdown code editing and a live editable preview (block-level
+ * in-place Markdown editing over the source), a collapsible page tree and
+ * outline, autosave and export. Styling uses only --dsw-alias-* theme tokens.
  */
 window.__ModuleLoader__.load({
   id: 'dsh-notes',
@@ -18,7 +18,7 @@ window.__ModuleLoader__.load({
     const NS = 'dshNotes'
     const PANEL_ID = 'notes'
     const API = 'api/dsh-notes'
-    const MODES = ['edit', 'rich', 'preview']
+    const MODES = ['edit', 'preview']
     const LS = {
       mode: 'dsh-notes:mode',
       last: 'dsh-notes:last',
@@ -75,39 +75,8 @@ window.__ModuleLoader__.load({
       'note.folderRoot': '根目录',
       'note.placeholder': '开始记录，支持 Markdown…',
       'note.untitledPlaceholder': '无标题',
-      'mode.edit': '编辑',
-      'mode.rich': '富文本',
+      'mode.edit': '代码',
       'mode.preview': '预览',
-      'rich.loading': '正在加载富文本编辑器…',
-      'rich.loadFailed': '富文本编辑器加载失败',
-      'rich.loadFailedBody': '已回到块编辑模式，可继续编辑或重试',
-      'rich.protected': '此笔记包含富文本模式暂不支持的语法，已使用源码保护模式',
-      'rich.protectedBody': '在源码模式下调整后可以重新尝试',
-      'rich.reason.html': '内嵌 HTML',
-      'rich.reason.footnote': '脚注',
-      'rich.reason.heading': '多行标题',
-      'rich.reason.size': '正文过大',
-      'rich.reason.unstable': 'Markdown 往返不稳定',
-      'rich.reason.parse': '解析失败',
-      'rich.reason.token': '未知语法',
-      'rich.reason.indented': '缩进代码块',
-      'rich.reason.link': '不安全的链接',
-      'rich.reason.image': '不安全的图片',
-      'rich.serializeFailed': '富文本内容无法安全转回 Markdown，已暂停保存',
-      'rich.serializeFailedBody': '请复制内容后切换到源码模式，或撤销最近一步',
-      'rich.serializeLeave': '富文本内容尚未成功转回 Markdown，离开会丢失最近的修改。继续？',
-      'rich.retry': '重试',
-      'rich.toSource': '切换到源码',
-      'rich.copyMarkdown': '复制 Markdown',
-      'rich.copied': '已复制',
-      'rich.hint': '直接编辑渲染内容，格式自动保存为 Markdown',
-      'rich.linkPrompt': '链接地址',
-      'rich.imagePrompt': '图片地址（http/https）',
-      'rich.imageAltPrompt': '图片描述（可留空）',
-      'error.link': '只支持 http(s) 链接',
-      'error.image': '只支持 http(s) 图片',
-      'toolbar.image': '插入图片',
-      'toolbar.table': '插入表格',
       'save.saved': '已保存',
       'save.saving': '保存中…',
       'save.dirty': '未保存',
@@ -270,39 +239,8 @@ window.__ModuleLoader__.load({
       'note.folderRoot': 'Root',
       'note.placeholder': 'Start writing. Markdown supported…',
       'note.untitledPlaceholder': 'Untitled',
-      'mode.edit': 'Edit',
-      'mode.rich': 'Rich',
+      'mode.edit': 'Code',
       'mode.preview': 'Preview',
-      'rich.loading': 'Loading rich editor…',
-      'rich.loadFailed': 'Rich editor failed to load',
-      'rich.loadFailedBody': 'The block editor is still available; retry or keep editing',
-      'rich.protected': 'This note uses syntax the rich editor cannot round-trip safely',
-      'rich.protectedBody': 'Adjust it in source mode and try again',
-      'rich.reason.html': 'inline HTML',
-      'rich.reason.footnote': 'footnotes',
-      'rich.reason.heading': 'multi-line headings',
-      'rich.reason.size': 'note size',
-      'rich.reason.unstable': 'unstable Markdown round-trip',
-      'rich.reason.parse': 'parse failure',
-      'rich.reason.token': 'unknown syntax',
-      'rich.reason.indented': 'indented code blocks',
-      'rich.reason.link': 'unsafe links',
-      'rich.reason.image': 'unsafe images',
-      'rich.serializeFailed': 'The rich content cannot be converted back to Markdown safely; saving is paused',
-      'rich.serializeFailedBody': 'Copy the content and switch to source mode, or undo the last change',
-      'rich.serializeLeave': 'The rich content has not been converted back to Markdown; leaving loses the latest changes. Continue?',
-      'rich.retry': 'Retry',
-      'rich.toSource': 'Switch to source',
-      'rich.copyMarkdown': 'Copy Markdown',
-      'rich.copied': 'Copied',
-      'rich.hint': 'Edit the rendered page; formatting is saved as Markdown',
-      'rich.linkPrompt': 'Link URL',
-      'rich.imagePrompt': 'Image URL (http/https)',
-      'rich.imageAltPrompt': 'Image description (optional)',
-      'error.link': 'Only http(s) links are supported',
-      'error.image': 'Only http(s) images are supported',
-      'toolbar.image': 'Insert image',
-      'toolbar.table': 'Insert table',
       'save.saved': 'Saved',
       'save.saving': 'Saving…',
       'save.dirty': 'Unsaved',
@@ -459,42 +397,6 @@ window.__ModuleLoader__.load({
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ action, ...payload }),
       }),
-    }
-
-    // ===== rich editor chunk =====
-    let richChunkPromise = null
-    let richChunkModule = null
-    let richChunkError = null
-
-    function loadRichChunk() {
-      if (richChunkModule) return Promise.resolve(richChunkModule)
-      if (richChunkError) return Promise.reject(richChunkError)
-      if (!richChunkPromise) {
-        richChunkPromise = Promise.resolve()
-          .then(() => {
-            if (typeof require.async !== 'function') throw new Error('require.async is unavailable')
-            return require.async('./client.editor.js')
-          })
-          .then(module => {
-            if (!module || typeof module.createRichEditor !== 'function' || typeof module.inspectMarkdown !== 'function') {
-              throw new Error('rich editor chunk is missing its exports')
-            }
-            richChunkModule = module
-            return module
-          })
-          .catch(error => {
-            richChunkError = error
-            richChunkPromise = null
-            throw error
-          })
-      }
-      return richChunkPromise
-    }
-
-    function resetRichChunk() {
-      richChunkPromise = null
-      richChunkModule = null
-      richChunkError = null
     }
 
     // ===== code editor chunk =====
@@ -1121,24 +1023,11 @@ window.__ModuleLoader__.load({
         h('path', { d: 'M10.4 17.4h9.6' }))
     }
 
-    function IconRichText({ size = 14 }) {
+    function IconCode({ size = 14 }) {
       return svg({ size },
-        h('path', { d: 'M5 6.4V5h14v1.4' }),
-        h('path', { d: 'M12 5v14' }),
-        h('path', { d: 'M9 19h6' }))
-    }
-
-    function IconImage({ size = 15 }) {
-      return svg({ size },
-        h('rect', { x: 3.5, y: 4.8, width: 17, height: 14.4, rx: 2.2 }),
-        h('circle', { cx: 8.4, cy: 9.6, r: 1.5 }),
-        h('path', { d: 'M4.5 17l4.6-4.6 3.4 3.4 2.6-2.4 4.4 4.2' }))
-    }
-
-    function IconTable({ size = 15 }) {
-      return svg({ size },
-        h('rect', { x: 3.5, y: 4.8, width: 17, height: 14.4, rx: 2.2 }),
-        h('path', { d: 'M3.5 9.6h17M9.8 9.6v9.6M15.2 9.6v9.6' }))
+        h('path', { d: 'M8.5 7L4 12l4.5 5' }),
+        h('path', { d: 'M15.5 7L20 12l-4.5 5' }),
+        h('path', { d: 'M13.5 5.5l-3 13' }))
     }
 
     function IconDownload({ size = 15 }) {
@@ -1638,7 +1527,7 @@ window.__ModuleLoader__.load({
     }
 
     // ===== editor chrome =====
-    function Toolbar({ t, onFormat, hint, rich }) {
+    function Toolbar({ t, onFormat, hint }) {
       const buttons = [
         { action: 'h1', label: 'H1', title: 'toolbar.h1', className: 'is-text' },
         { action: 'h2', label: 'H2', title: 'toolbar.h2', className: 'is-text' },
@@ -1654,11 +1543,6 @@ window.__ModuleLoader__.load({
         { action: 'ol', label: '1.', title: 'toolbar.ol', className: 'is-text' },
         { action: 'task', label: '☑', title: 'toolbar.task', className: 'is-text' },
         { action: 'codeblock', label: '⌘', title: 'toolbar.codeblock', className: 'is-mono' },
-        ...(rich ? [
-          { separator: true },
-          { action: 'image', icon: h(IconImage, { size: 15 }), title: 'toolbar.image', className: '' },
-          { action: 'table', icon: h(IconTable, { size: 15 }), title: 'toolbar.table', className: '' },
-        ] : []),
       ]
       return h('div', { className: 'nx-toolbar', role: 'toolbar' },
         buttons.map((button, index) => button.separator
@@ -1698,7 +1582,7 @@ window.__ModuleLoader__.load({
           }, heading.text))))
     }
 
-    // ===== rich editor =====
+    // ===== shared notice =====
     function RichNotice({ title, body, tone, actions }) {
       return h('div', { className: 'nx-rich-notice is-' + (tone || 'info'), role: 'status' },
         h('div', { className: 'nx-rich-notice-body' },
@@ -1714,73 +1598,6 @@ window.__ModuleLoader__.load({
           : null)
     }
 
-    function RichEditor({
-      t, chunk, hostRef, markdown, placeholder,
-      onContentChange, onHeadings, onReady, onSerializeError,
-    }) {
-      const apiRef = useRef(null)
-      const lastEmitRef = useRef(null)
-      const handlersRef = useRef(null)
-      handlersRef.current = { onContentChange, onHeadings, onReady, onSerializeError }
-      const [createError, setCreateError] = useState(null)
-
-      useEffect(() => {
-        const host = hostRef.current
-        if (!host || !chunk) return undefined
-        let api = null
-        try {
-          api = chunk.createRichEditor({
-            element: host,
-            markdown,
-            placeholder,
-            onUpdate: value => {
-              lastEmitRef.current = value
-              handlersRef.current.onContentChange(value)
-            },
-            onHeadings: list => handlersRef.current.onHeadings(list),
-            onSerializeError: detail => handlersRef.current.onSerializeError(detail),
-          })
-        } catch (error) {
-          handlersRef.current.onSerializeError({ create: true, error })
-          setCreateError(String(error && error.message ? error.message : error))
-          return undefined
-        }
-        apiRef.current = api
-        lastEmitRef.current = markdown
-        handlersRef.current.onReady(api)
-        handlersRef.current.onHeadings(api.getHeadings())
-        return () => {
-          if (apiRef.current === api) apiRef.current = null
-          handlersRef.current.onReady(null)
-          api.destroy()
-        }
-      }, [chunk])
-
-      useEffect(() => {
-        const api = apiRef.current
-        if (!api) return
-        if (markdown === lastEmitRef.current) return
-        api.setMarkdown(markdown)
-        lastEmitRef.current = markdown
-      }, [markdown])
-
-      function onHostClick(event) {
-        if (event.target !== hostRef.current) return
-        const api = apiRef.current
-        if (api) api.focus('end')
-      }
-
-      if (createError) {
-        return h('div', { className: 'nx-rich-loading' }, h('span', null, createError))
-      }
-      return h('div', {
-        className: 'nx-rich',
-        ref: hostRef,
-        onClick: onHostClick,
-        'aria-label': t('mode.rich'),
-      })
-    }
-
     // ===== page =====
     function NotesPage({ t, switcher }) {
       const [data, setData] = useState(null)
@@ -1791,9 +1608,9 @@ window.__ModuleLoader__.load({
       const [noteLoading, setNoteLoading] = useState(false)
       const [noteError, setNoteError] = useState(null)
       const [mode, setMode] = useState(() => {
-        const saved = readStorage(LS.mode, 'rich')
+        const saved = readStorage(LS.mode, 'preview')
         if (MODES.includes(saved)) return saved
-        return 'rich'
+        return 'preview'
       })
       const [saveStatus, setSaveStatus] = useState('saved')
       const [saveError, setSaveError] = useState(null)
@@ -1804,27 +1621,14 @@ window.__ModuleLoader__.load({
       const [confirmBusy, setConfirmBusy] = useState(false)
       const [toast, setToast] = useState(null)
       const [sideOpen, setSideOpen] = useState(false)
-      const [previewContent, setPreviewContent] = useState('')
       const [activeHeading, setActiveHeading] = useState(0)
       const [moreMenu, setMoreMenu] = useState(null)
       const [navCollapsed, setNavCollapsed] = useState(() => readStorage(LS.nav, 'open') === 'closed')
       const [outlineOpen, setOutlineOpen] = useState(() => readStorage(LS.outline, 'open') !== 'closed')
       const [blockEdit, setBlockEdit] = useState(null)
-      const [richChunk, setRichChunk] = useState(null)
-      const [richStatus, setRichStatus] = useState('idle')
-      const [richError, setRichError] = useState(null)
-      const [richInspection, setRichInspection] = useState(null)
-      const [richHeadings, setRichHeadings] = useState([])
-      const [richSerializeError, setRichSerializeError] = useState(null)
-      const [richRetry, setRichRetry] = useState(0)
       const narrow = useIsNarrow()
 
       const editorRef = useRef(null)
-      const noteRef = useRef(null)
-      const richHostRef = useRef(null)
-      const richApiRef = useRef(null)
-      const richSeqRef = useRef(0)
-      const richBackedUpRef = useRef(new Set())
       const previewRef = useRef(null)
       const titleRef = useRef(null)
       const searchRef = useRef(null)
@@ -1853,19 +1657,9 @@ window.__ModuleLoader__.load({
         ? displayFolders.find(folder => folder.id === note.folderId)
         : null
 
-      const renderSource = blockEdit && note ? note.content : previewContent
+      const renderSource = note ? note.content : ''
       const rendered = useMemo(() => renderMarkdown(h, React, renderSource, t), [renderSource, t])
-      const richInspect = richInspection && note && richInspection.noteId === note.id ? richInspection : null
-      const richLoading = mode === 'rich' && (
-        richStatus === 'idle' ||
-        richStatus === 'loading' ||
-        (richStatus === 'ready' && richInspect === null)
-      )
-      const richActive = mode === 'rich' && richStatus === 'ready' && richInspect !== null && richInspect.compatible
-      const richFallback = mode === 'rich' && !richLoading && !richActive
-      const richProtected = richInspect !== null && !richInspect.compatible
-      const blockEditable = mode === 'rich' && !richActive && !richLoading
-      const outlineHeadings = richActive ? richHeadings : rendered.headings
+      const outlineHeadings = rendered.headings
       const outlineAvailable = mode !== 'edit' && outlineHeadings.length > 0
       const showOutline = outlineAvailable && outlineOpen
 
@@ -1921,7 +1715,6 @@ window.__ModuleLoader__.load({
           if (seq !== loadSeqRef.current) return
           const next = { ...payload.note, content: payload.content }
           setNote(next)
-          setPreviewContent(payload.content)
           setActiveHeading(0)
           setSaveStatus('saved')
           setSaveError(null)
@@ -1945,65 +1738,12 @@ window.__ModuleLoader__.load({
       }, [activeId])
 
       useEffect(() => {
-        if (!note) return
-        const timer = setTimeout(() => setPreviewContent(note.content), 160)
-        return () => clearTimeout(timer)
-      }, [note && note.content, note && note.id])
-
-      useEffect(() => {
         writeStorage(LS.mode, mode)
       }, [mode])
 
-      useEffect(() => {
-        if (mode !== 'rich' || !note) return undefined
-        const seq = ++richSeqRef.current
-        setRichStatus('loading')
-        setRichError(null)
-        setRichInspection(null)
-        setRichHeadings([])
-        setRichSerializeError(null)
-        setPreviewContent(note.content)
-        loadRichChunk()
-          .then(chunk => {
-            if (seq !== richSeqRef.current) return null
-            const inspection = chunk.inspectMarkdown(note.content)
-            if (seq !== richSeqRef.current) return null
-            setRichChunk(chunk)
-            setRichInspection({ ...inspection, noteId: note.id })
-            setRichHeadings(inspection.compatible ? inspection.headings : [])
-            setRichStatus('ready')
-            return null
-          })
-          .catch(error => {
-            if (seq !== richSeqRef.current) return
-            setRichStatus('error')
-            setRichError(String(error && error.message ? error.message : error))
-          })
-        return () => {
-          richSeqRef.current += 1
-        }
-      }, [mode, note && note.id, richRetry])
-
-      function retryRich() {
-        resetRichChunk()
-        setRichRetry(value => value + 1)
-      }
-
-      async function switchMode(next) {
-        if (next === mode) return
-        if (richSerializeError !== null) {
-          const leave = typeof window.confirm !== 'function' || window.confirm(t('rich.serializeLeave'))
-          if (!leave) return
-        }
-        let latestContent = noteRef.current ? noteRef.current.content : ''
-        if (richActive && richApiRef.current) {
-          latestContent = richApiRef.current.getMarkdown()
-          richApiRef.current.flush()
-          await flush()
-        }
-        setRichSerializeError(null)
+      function switchMode(next) {
+        if (next === mode || !MODES.includes(next)) return
         setActiveHeading(0)
-        setPreviewContent(latestContent)
         setMode(next)
       }
 
@@ -2017,10 +1757,10 @@ window.__ModuleLoader__.load({
       }, [activeId])
 
       useEffect(() => {
-        if (blockEditable) return
+        if (mode === 'preview') return
         editRef.current = null
         setBlockEdit(null)
-      }, [blockEditable])
+      }, [mode])
 
       useEffect(() => {
         if (!blockEdit) return
@@ -2085,10 +1825,6 @@ window.__ModuleLoader__.load({
       }, [toast])
 
       useEffect(() => {
-        noteRef.current = note
-      }, [note])
-
-      useEffect(() => {
         const el = titleRef.current
         if (!el) return
         el.style.height = 'auto'
@@ -2122,18 +1858,11 @@ window.__ModuleLoader__.load({
 
       useEffect(() => {
         if (mode === 'edit') return undefined
-        const container = richActive ? richHostRef.current : previewRef.current
+        const container = previewRef.current
         if (!container) return undefined
         let frame = 0
         const update = () => {
           frame = 0
-          if (richActive) {
-            const api = richApiRef.current
-            if (!api) return
-            const index = api.getActiveHeadingIndex(container.getBoundingClientRect().top + 40)
-            setActiveHeading(prev => prev === index ? prev : index)
-            return
-          }
           const nodes = container.querySelectorAll('[data-h]')
           if (!nodes.length) return
           const top = container.getBoundingClientRect().top + 40
@@ -2153,21 +1882,19 @@ window.__ModuleLoader__.load({
           container.removeEventListener('scroll', onScroll)
           if (frame) cancelAnimationFrame(frame)
         }
-      }, [mode, richActive, previewContent, richHeadings.length])
+      }, [mode, renderSource])
 
       useEffect(() => {
         const onVisibility = () => {
           if (document.visibilityState !== 'hidden') return
-          if (richActive && richApiRef.current) richApiRef.current.flush()
           if (pendingRef.current) void pump()
         }
         document.addEventListener('visibilitychange', onVisibility)
         return () => document.removeEventListener('visibilitychange', onVisibility)
-      }, [richActive])
+      }, [])
 
       useEffect(() => () => {
         if (timerRef.current) clearTimeout(timerRef.current)
-        if (richApiRef.current) richApiRef.current.flush()
         const snapshot = pendingRef.current
         if (!snapshot) return
         try {
@@ -2221,7 +1948,6 @@ window.__ModuleLoader__.load({
               setNote(prev => prev && prev.id === snapshot.id
                 ? { ...prev, updatedAt: payload.note.updatedAt }
                 : prev)
-              if (snapshot.backup) richBackedUpRef.current.add(snapshot.id)
               setSaveError(null)
             } catch (error) {
               pendingRef.current = pendingRef.current || snapshot
@@ -2260,23 +1986,6 @@ window.__ModuleLoader__.load({
         scheduleSave(next)
       }
 
-      function updateRichContent(markdown) {
-        if (!note) return
-        setRichSerializeError(null)
-        const next = { ...note, content: markdown }
-        setNote(next)
-        scheduleSave(next, { backup: !richBackedUpRef.current.has(note.id) })
-      }
-
-      function handleRichSerializeError(detail) {
-        if (detail && detail.create) {
-          setRichStatus('error')
-          setRichError(String(detail.error && detail.error.message ? detail.error.message : detail.error || 'editor failed'))
-          return
-        }
-        setRichSerializeError(detail && typeof detail.markdown === 'string' ? detail.markdown : '')
-      }
-
       function updateTitle(title) {
         if (!note) return
         const next = { ...note, title }
@@ -2287,13 +1996,11 @@ window.__ModuleLoader__.load({
       function beginBlockEdit(start) {
         if (!note) return
         const source = splitLines(note.content)
-        const current = previewContent === note.content
-          ? rendered
-          : renderMarkdown(h, React, note.content, t)
-        const block = current.blocks.find(item => item.start === start)
-        if (!block) return
-        const original = source.slice(block.start, block.end).join('\n')
-        const edit = { start: block.start, end: block.end, draft: original, original, live: note.content }
+        const block = rendered.blocks.find(item => item.start === start)
+        if (!block && note.content.trim()) return
+        const original = block ? source.slice(block.start, block.end).join('\n') : ''
+        const lineStart = block ? block.start : 0
+        const edit = { start: lineStart, end: lineStart + splitLines(original).length, draft: original, original }
         editRef.current = edit
         setBlockEdit(edit)
       }
@@ -2301,20 +2008,15 @@ window.__ModuleLoader__.load({
       function updateBlockDraft(draft) {
         const edit = editRef.current
         if (!edit || !note) return
-        const live = spliceLineRange(note.content, edit.start, splitLines(edit.draft).length, draft)
-        const nextEdit = { ...edit, draft, live }
+        const nextContent = spliceLineRange(note.content, edit.start, splitLines(edit.draft).length, draft)
+        const nextEdit = { ...edit, draft }
         editRef.current = nextEdit
         setBlockEdit(nextEdit)
-        const next = { ...note, content: live }
-        setNote(next)
-        scheduleSave(next)
+        updateContent(nextContent)
       }
 
       function endBlockEdit() {
-        const edit = editRef.current
-        if (!edit) return
         editRef.current = null
-        setPreviewContent(edit.live)
         setBlockEdit(null)
       }
 
@@ -2323,10 +2025,7 @@ window.__ModuleLoader__.load({
         if (!edit || !note) return
         editRef.current = null
         const restored = spliceLineRange(note.content, edit.start, splitLines(edit.draft).length, edit.original)
-        const next = { ...note, content: restored }
-        setNote(next)
-        scheduleSave(next)
-        setPreviewContent(restored)
+        updateContent(restored)
         setBlockEdit(null)
       }
 
@@ -2602,50 +2301,7 @@ window.__ModuleLoader__.load({
         target.apply(next, urlStart, urlStart + 8)
       }
 
-      function richFormat(action) {
-        const api = richApiRef.current
-        if (!api) return
-        if (action === 'link') {
-          const current = api.getLinkHref()
-          const value = window.prompt(t('rich.linkPrompt'), current || 'https://')
-          if (value === null) return
-          const url = String(value).trim()
-          if (!url) {
-            api.unsetLink()
-            return
-          }
-          const safe = safeLinkUrl(url)
-          if (!safe) {
-            showToast(t('error.link'))
-            return
-          }
-          api.setLink(safe)
-          return
-        }
-        if (action === 'image') {
-          const value = window.prompt(t('rich.imagePrompt'), 'https://')
-          if (value === null) return
-          const src = safeImageUrl(String(value).trim())
-          if (!src) {
-            showToast(t('error.image'))
-            return
-          }
-          const alt = window.prompt(t('rich.imageAltPrompt'), '')
-          api.insertImage(src, alt || '')
-          return
-        }
-        if (action === 'table') {
-          api.insertTable()
-          return
-        }
-        api.format(action)
-      }
-
       function onFormat(action) {
-        if (richActive) {
-          richFormat(action)
-          return
-        }
         if (action === 'bold') return wrapSelection('**', '**')
         if (action === 'italic') return wrapSelection('*', '*')
         if (action === 'strike') return wrapSelection('~~', '~~')
@@ -2696,7 +2352,6 @@ window.__ModuleLoader__.load({
           const key = String(event.key || '').toLowerCase()
           if (key === 's') {
             event.preventDefault()
-            if (richActive && richApiRef.current) richApiRef.current.flush()
             void flush()
           } else if (key === 'p' && !event.altKey) {
             event.preventDefault()
@@ -2710,9 +2365,6 @@ window.__ModuleLoader__.load({
           } else if (key === 'n' && event.altKey) {
             event.preventDefault()
             void createPage()
-          } else if (key === 'k' && richActive) {
-            event.preventDefault()
-            richFormat('link')
           }
         }
         window.addEventListener('keydown', onKey)
@@ -2720,32 +2372,22 @@ window.__ModuleLoader__.load({
       })
 
       function jumpToHeading(index) {
-        if (richActive) {
-          if (richApiRef.current) richApiRef.current.scrollToHeading(index)
-          setActiveHeading(index)
-          return
-        }
         const container = previewRef.current
         if (!container) return
         const node = container.querySelector(`[data-h="${index}"]`)
+        setActiveHeading(index)
         if (node) node.scrollIntoView({ block: 'start', behavior: 'smooth' })
       }
 
       function onPreviewClick(event) {
-        if (!blockEditable || !note) return
+        if (mode !== 'preview' || !note) return
         const target = event.target
         if (!target || !target.closest) return
         const task = target.closest('input[data-line]')
         if (task) {
-          event.preventDefault()
-          if (previewContent !== note.content) {
-            setPreviewContent(note.content)
-            return
-          }
           const next = toggleTaskLine(note.content, Number(task.dataset.line))
           if (next !== null) {
             updateContent(next)
-            setPreviewContent(next)
           }
           return
         }
@@ -2756,7 +2398,10 @@ window.__ModuleLoader__.load({
           /* a denied selection must not block editing */
         }
         const blockEl = target.closest('[data-b]')
-        if (!blockEl) return
+        if (!blockEl) {
+          if (!blockEdit && target.closest('.nx-markdown') && !note.content.trim()) beginBlockEdit(0)
+          return
+        }
         beginBlockEdit(Number(blockEl.dataset.b))
       }
 
@@ -2819,7 +2464,7 @@ window.__ModuleLoader__.load({
         if (!blockEdit) {
           return rendered.nodes.length
             ? rendered.nodes
-            : h('p', { className: 'nx-md-empty' }, t('note.placeholder'))
+            : h('p', { className: 'nx-md-empty', 'data-b': 0 }, t('note.placeholder'))
         }
         const start = blockEdit.start
         const end = start + splitLines(blockEdit.draft).length
@@ -2899,13 +2544,11 @@ window.__ModuleLoader__.load({
                 className: 'nx-seg-btn',
                 'aria-pressed': mode === item,
                 title: t('mode.' + item),
-                onClick: () => { void switchMode(item) },
+                onClick: () => switchMode(item),
               },
                 item === 'edit'
-                  ? h(IconEdit, { size: 14 })
-                  : item === 'rich'
-                    ? h(IconRichText, { size: 14 })
-                    : h(IconEye, { size: 14 }),
+                  ? h(IconCode, { size: 14 })
+                  : h(IconEye, { size: 14 }),
                 h('span', { className: 'nx-seg-label' }, t('mode.' + item))))),
             note ? h('button', {
               type: 'button',
@@ -2954,80 +2597,6 @@ window.__ModuleLoader__.load({
           }, t('empty.action')))
       }
 
-      function reasonText(reason) {
-        if (typeof reason !== 'string') return ''
-        if (reason.indexOf('token:') === 0) return t('rich.reason.token') + '（' + reason.slice(6) + '）'
-        return t('rich.reason.' + reason) || reason
-      }
-
-      function renderRichPane() {
-        return h('div', { className: 'nx-pane nx-richpane' },
-          richSerializeError !== null ? h(RichNotice, {
-            tone: 'error',
-            title: t('rich.serializeFailed'),
-            body: t('rich.serializeFailedBody'),
-            actions: [
-              {
-                key: 'copy',
-                label: t('rich.copyMarkdown'),
-                primary: true,
-                onClick: () => {
-                  void copyText(richSerializeError).then(() => showToast(t('rich.copied')), () => {})
-                },
-              },
-              { key: 'source', label: t('rich.toSource'), onClick: () => { void switchMode('edit') } },
-            ],
-          }) : null,
-          richActive ? h(RichEditor, {
-            key: note.id,
-            t,
-            chunk: richChunk,
-            hostRef: richHostRef,
-            markdown: note.content,
-            placeholder: t('note.placeholder'),
-            onContentChange: updateRichContent,
-            onHeadings: list => setRichHeadings(list),
-            onReady: api => { richApiRef.current = api },
-            onSerializeError: handleRichSerializeError,
-          }) : richFallback ? renderRichFallback() : null)
-      }
-
-      function renderRichFallback() {
-        if (richLoading) {
-          return h('div', { className: 'nx-rich-loading' },
-            h('div', { className: 'nx-spinner' }),
-            h('span', null, t('rich.loading')))
-        }
-        let notice = null
-        if (richStatus === 'error') {
-          notice = h(RichNotice, {
-            tone: 'error',
-            title: t('rich.loadFailed'),
-            body: richError || t('rich.loadFailedBody'),
-            actions: [
-              { key: 'retry', label: t('rich.retry'), primary: true, onClick: retryRich },
-              { key: 'source', label: t('rich.toSource'), onClick: () => { void switchMode('edit') } },
-            ],
-          })
-        } else if (richProtected) {
-          notice = h(RichNotice, {
-            tone: 'warn',
-            title: t('rich.protected'),
-            body: richInspect.reasons.map(reasonText).filter(Boolean).join('、') || t('rich.protectedBody'),
-            actions: [{ key: 'source', label: t('rich.toSource'), primary: true, onClick: () => { void switchMode('edit') } }],
-          })
-        }
-        return h(Fragment, null,
-          notice,
-          h('div', {
-            className: 'nx-pane nx-previewpane nx-rich-fallbackpane is-editable',
-            ref: previewRef,
-            onClick: onPreviewClick,
-            'aria-label': t('preview.editHint'),
-          },
-            h('article', { className: 'nx-markdown' }, renderPreviewBody())))
-      }
-
       function renderDocument() {
         if (!note) return renderEmpty()
         return h('div', { className: 'nx-doc' },
@@ -3044,8 +2613,7 @@ window.__ModuleLoader__.load({
               onKeyDown: event => {
                 if (event.key === 'Enter') {
                   event.preventDefault()
-                  if (richActive && richApiRef.current) richApiRef.current.focus('end')
-                  else if (editorRef.current) editorRef.current.focus()
+                  if (mode === 'edit' && editorRef.current) editorRef.current.focus()
                 } else if (event.key === 'Escape') {
                   event.currentTarget.blur()
                 }
@@ -3058,17 +2626,14 @@ window.__ModuleLoader__.load({
               h('span', { className: 'nx-meta-dot' }, '·'),
               h('span', null, t('note.words', { n: countChars(note.content) })))),
           h('div', { className: 'nx-doc-body' },
-            mode !== 'preview' ? h(Toolbar, {
+            h(Toolbar, {
               t,
               onFormat,
-              rich: richActive,
-              hint: richActive ? t('rich.hint') : mode === 'rich' ? t('preview.editHint') : null,
-            }) : null,
+              hint: mode === 'preview' ? t('preview.editHint') : null,
+            }),
             h('div', {
               className: 'nx-panes' +
-                (mode === 'rich' ? ' is-rich' : '') +
-                (showOutline ? ' has-outline' : '') +
-                (mode === 'preview' ? ' is-preview-only' : ''),
+                (showOutline ? ' has-outline' : ''),
             },
               mode === 'edit' ? h('div', { className: 'nx-pane nx-editorpane' },
                 h('textarea', {
@@ -3081,11 +2646,11 @@ window.__ModuleLoader__.load({
                   onChange: event => updateContent(event.target.value),
                   onKeyDown: onEditorKeyDown,
                 })) : null,
-              mode === 'rich' ? renderRichPane() : null,
               mode === 'preview' ? h('div', {
-                className: 'nx-pane nx-previewpane',
+                className: 'nx-pane nx-previewpane is-editable',
                 ref: previewRef,
-                'aria-label': t('outline.title'),
+                onClick: onPreviewClick,
+                'aria-label': t('preview.editHint'),
               },
                 h('article', { className: 'nx-markdown' }, renderPreviewBody())) : null,
               showOutline ? h(Outline, {
@@ -4760,12 +4325,6 @@ window.__ModuleLoader__.load({
 .nx-blockedit{margin:0 0 14px}
 .nx-blockedit-hint{padding:5px 2px 0;color:var(--dsw-alias-label-tertiary);font-size:10.5px;line-height:1.4}
 .nx-blockedit-area{display:block;width:100%;min-height:34px;margin:0;padding:9px 12px;border:.5px solid var(--dsw-alias-brand-primary);border-radius:8px;outline:none;resize:none;overflow:hidden;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;tab-size:2;box-shadow:0 0 0 3px color-mix(in srgb,var(--dsw-alias-brand-primary) 12%,transparent)}
-.nx-richpane{display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.nx-rich{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}
-.nx-rich .ProseMirror{position:relative;min-height:100%;outline:none;white-space:pre-wrap;word-wrap:break-word}
-.nx-rich .ProseMirror:focus{outline:none}
-.nx-rich .ProseMirror p.is-editor-empty:first-child::before{content:attr(data-placeholder);float:left;height:0;color:var(--dsw-alias-label-tertiary);pointer-events:none}
-.nx-rich-fallbackpane{flex:1;min-height:0}
 .nx-rich-loading{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--dsw-alias-label-tertiary);font-size:12px}
 .nx-rich-notice{flex:none;display:flex;align-items:flex-start;gap:10px;margin:12px var(--nx-pad) 0;padding:9px 12px;border:.5px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:11.5px;line-height:1.5}
 .nx-rich-notice.is-warn{border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 45%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 8%,var(--dsw-alias-bg-layer-1))}
@@ -4834,39 +4393,22 @@ window.__ModuleLoader__.load({
 .nx-code-lang{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nx-code-copy{appearance:none;padding:2px 7px;border:none;border-radius:4px;background:transparent;color:var(--dsw-alias-label-tertiary);font:inherit;font-size:10.5px;cursor:pointer}
 .nx-code-copy:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
-.nx-code-pre{margin:0;padding:12px 14px 14px;overflow:auto;background:transparent;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65}
+.nx-code-pre{margin:0;padding:12px 14px 14px;white-space:pre-wrap;overflow-wrap:anywhere;background:transparent;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65}
 .nx-code-pre code{font:inherit}
 .nx-tablewrap{margin:0 0 16px;overflow-x:auto;border:.5px solid var(--dsw-alias-border-l1);border-radius:8px}
 .nx-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55}
 .nx-table th{padding:7px 10px;border-bottom:.5px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font-weight:600;text-align:left;white-space:nowrap}
 .nx-table td{padding:7px 10px;border-top:.5px solid var(--dsw-alias-border-l1);vertical-align:top}
 .nx-table tbody tr:first-child td{border-top:none}
-.nx-rich-content{overflow-wrap:break-word}
-.nx-rich-content pre{margin:0 0 16px;padding:12px 14px;border:.5px solid var(--dsw-alias-border-l1);border-radius:9px;background:var(--dsw-alias-bg-layer-1);overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65}
-.nx-rich-content code{padding:1px 5px;border:.5px solid var(--dsw-alias-border-l1);border-radius:4px;background:var(--dsw-alias-bg-layer-2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
-.nx-rich-content pre code{padding:0;border:none;background:transparent;font:inherit}
-.nx-rich-content .tableWrapper{margin:0 0 16px;overflow-x:auto;border:.5px solid var(--dsw-alias-border-l1);border-radius:8px}
-.nx-rich-content table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;line-height:1.55}
-.nx-rich-content th,.nx-rich-content td{position:relative;min-width:60px;padding:7px 10px;border:.5px solid var(--dsw-alias-border-l1);vertical-align:top}
-.nx-rich-content th{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font-weight:600;text-align:left}
-.nx-rich-content table p{margin:0}
-.nx-rich-content ul[data-type="taskList"]{list-style:none;margin:0 0 12px;padding-left:0}
-.nx-rich-content ul[data-type="taskList"] li{display:flex;align-items:flex-start;gap:8px;margin:2px 0;padding-left:2px}
-.nx-rich-content ul[data-type="taskList"] li > label{flex:none;display:inline-flex;align-items:center;margin-top:4px;user-select:none}
-.nx-rich-content ul[data-type="taskList"] li > div{flex:1;min-width:0}
-.nx-rich-content ul[data-type="taskList"] li > div > p{margin:0}
-.nx-rich-content ul[data-type="taskList"] input{margin:0;accent-color:var(--dsw-alias-brand-primary);cursor:pointer}
-.nx-rich-content ul[data-type="taskList"] ul[data-type="taskList"]{margin:4px 0 0}
-.nx-rich-content .ProseMirror-selectednode{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;border-radius:4px}
 .nx-markdown hr{margin:24px 0;border:none;border-top:.5px solid var(--dsw-alias-border-l2)}
 .nx-markdown img{max-width:100%;border-radius:8px;vertical-align:middle}
 .nx-markdown del{color:var(--dsw-alias-label-tertiary)}
 .nx-md-empty{color:var(--dsw-alias-label-tertiary)}
 .nx-markdown ::selection{background:color-mix(in srgb, var(--dsw-alias-brand-primary) 24%, transparent)}
-.nx-tree-scroll::-webkit-scrollbar,.nx-previewpane::-webkit-scrollbar,.nx-outline::-webkit-scrollbar,.nx-editor::-webkit-scrollbar,.nx-rich::-webkit-scrollbar{width:10px;height:10px}
-.nx-tree-scroll::-webkit-scrollbar-thumb,.nx-previewpane::-webkit-scrollbar-thumb,.nx-outline::-webkit-scrollbar-thumb,.nx-editor::-webkit-scrollbar-thumb,.nx-rich::-webkit-scrollbar-thumb{background:var(--dsw-alias-scrollbar-bg-l2);border-radius:5px;border:2px solid transparent;background-clip:content-box}
-.nx-tree-scroll::-webkit-scrollbar-thumb:hover,.nx-previewpane::-webkit-scrollbar-thumb:hover,.nx-outline::-webkit-scrollbar-thumb:hover,.nx-editor::-webkit-scrollbar-thumb:hover,.nx-rich::-webkit-scrollbar-thumb:hover{background:var(--dsw-alias-scrollbar-hover-l2);background-clip:content-box}
-.nx-tree-scroll::-webkit-scrollbar-track,.nx-previewpane::-webkit-scrollbar-track,.nx-outline::-webkit-scrollbar-track,.nx-editor::-webkit-scrollbar-track,.nx-rich::-webkit-scrollbar-track{background:transparent}
+.nx-tree-scroll::-webkit-scrollbar,.nx-previewpane::-webkit-scrollbar,.nx-outline::-webkit-scrollbar,.nx-editor::-webkit-scrollbar{width:10px;height:10px}
+.nx-tree-scroll::-webkit-scrollbar-thumb,.nx-previewpane::-webkit-scrollbar-thumb,.nx-outline::-webkit-scrollbar-thumb,.nx-editor::-webkit-scrollbar-thumb-thumb{background:var(--dsw-alias-scrollbar-bg-l2);border-radius:5px;border:2px solid transparent;background-clip:content-box}
+.nx-tree-scroll::-webkit-scrollbar-thumb:hover,.nx-previewpane::-webkit-scrollbar-thumb:hover,.nx-outline::-webkit-scrollbar-thumb:hover,.nx-editor::-webkit-scrollbar-thumb:hover-thumb:hover{background:var(--dsw-alias-scrollbar-hover-l2);background-clip:content-box}
+.nx-tree-scroll::-webkit-scrollbar-track,.nx-previewpane::-webkit-scrollbar-track,.nx-outline::-webkit-scrollbar-track,.nx-editor::-webkit-scrollbar-track-track{background:transparent}
 @media (max-width:1180px){
   .nx-outline-toggle{display:none}
   .nx-panes.has-outline{grid-template-columns:minmax(0,1fr)}

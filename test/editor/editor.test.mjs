@@ -11,6 +11,7 @@ global.Node = dom.window.Node
 global.MutationObserver = dom.window.MutationObserver
 global.getSelection = dom.window.getSelection.bind(dom.window)
 global.requestAnimationFrame = dom.window.requestAnimationFrame
+global.getComputedStyle = dom.window.getComputedStyle.bind(dom.window)
 
 const { Editor } = await import('@tiptap/core')
 const { buildExtensions } = await import('../../src/editor/extensions.js')
@@ -147,4 +148,45 @@ test('the editor adapter emits verified Markdown and headings', async () => {
 
   api.destroy()
   host.remove()
+})
+
+test('toolbar-created empty blocks serialize instead of blocking saves', () => {
+  for (const action of ['quote', 'ul', 'ol', 'task', 'codeblock', 'h1', 'bold']) {
+    const host = document.createElement('div')
+    document.body.appendChild(host)
+    const errors = []
+    const api = createRichEditor({
+      element: host,
+      markdown: '',
+      placeholder: '开始',
+      onUpdate: () => {},
+      onHeadings: () => {},
+      onSerializeError: detail => errors.push(detail),
+    })
+    api.format(action)
+    api.flush()
+    assert.deepEqual(errors, [], action + ' must keep saving')
+    api.destroy()
+    host.remove()
+  }
+})
+
+test('a list still round-trips when its last item is empty', () => {
+  const editor = make('1. a\n')
+  editor.commands.setTextSelection(editor.state.doc.content.size - 1)
+  editor.commands.splitListItem('listItem')
+  const out = markdownOf(editor)
+  assert.equal(out, '1. a')
+  assert.equal(sameDoc(editor.getJSON(), editor.markdown.parse(out)), true)
+  editor.destroy()
+})
+
+test('a task list still round-trips when its last item is empty', () => {
+  const editor = make('- [x] a\n')
+  editor.commands.setTextSelection(editor.state.doc.content.size - 1)
+  editor.commands.splitListItem('taskItem')
+  const out = markdownOf(editor)
+  assert.equal(out, '- [x] a')
+  assert.equal(sameDoc(editor.getJSON(), editor.markdown.parse(out)), true)
+  editor.destroy()
 })
